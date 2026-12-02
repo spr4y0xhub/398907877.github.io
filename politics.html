@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>考研政治速记 · 手机阅读版</title>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#22252a;--sub:#6b7280;--line:#e6e8ec;
+  --mks:#2563eb;--mxt:#c0392b;--xs:#b45309;--sg:#0f766e;--df:#6d28d9;--dm:#c0392b;--intl:#2563eb;
+  --keybg:#fff3cd;--key:#8a5a00;--trapbg:#fdecea;--trap:#c0392b;--tipbg:#fdf5e8;--mn:#6d28d9;--mnbg:#f3eefe;
+  --fs:17px;--top:104px;
+}
+body.night{
+  --bg:#16181d;--card:#21242b;--ink:#e8eaed;--sub:#9aa0aa;--line:#383c45;
+  --keybg:#4a3b12;--key:#ffd97a;--trapbg:#4a1f1f;--trap:#ff9b9b;--tipbg:#3a3018;--mn:#c4a8ff;--mnbg:#332a45;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.75;padding-top:var(--top)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px 0}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.titlebar h1{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px;flex-shrink:0}
+.tools button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;min-width:34px;height:30px;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tools button:active{background:var(--keybg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:18px;padding:5px 14px;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--mks);color:#fff;border-color:var(--mks)}
+.doc{display:none;padding:12px}
+.doc.on{display:block}
+.subbar{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:12px;padding:2px 4px 10px}
+.subbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 12px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:15px;font-weight:600;position:relative;padding-left:30px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";position:absolute;left:12px;top:11px;color:var(--sub);font-weight:400;font-size:18px;line-height:1}
+details[open] summary:before{content:"−"}
+summary .badge{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.mks summary .badge{background:var(--mks)}.mxt summary .badge{background:var(--mxt)}.xs summary .badge{background:var(--xs)}
+.sg summary .badge{background:var(--sg)}.df summary .badge{background:var(--df)}.dm summary .badge{background:var(--dm)}.intl summary .badge{background:var(--intl)}
+.sbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.line{font-size:var(--fs);padding:5px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:none}
+.line b{background:var(--keybg);color:var(--key);padding:0 4px;border-radius:3px}
+.sub{font-size:14px;color:var(--sub);margin:4px 0}
+.blk h3{font-size:15px;margin:12px 0 4px;color:var(--ink)}
+.tip,.trap,.mn{background:var(--tipbg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}
+.trap{background:var(--trapbg);border-left:3px solid var(--trap)}
+.trap .t,.trap b{color:var(--trap)}
+.mn{background:var(--mnbg);border-left:3px solid var(--mn)}
+.mn b{color:var(--mn)}
+.skip{background:var(--bg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px;color:var(--sub)}
+.tag{border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;margin-right:4px}
+.t-must{background:var(--trapbg);color:var(--trap)}.t-multi{background:var(--tipbg);color:var(--xs)}
+.t-essay{background:var(--mnbg);color:var(--mn)}.t-core{background:var(--keybg);color:var(--key)}
+.n{color:var(--mks);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;color:var(--sub)}
+.note b{color:var(--ink)}
+.searchbox{display:flex;gap:6px;margin-bottom:12px}
+.searchbox input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px}
+.searchbox button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px;font-size:14px}
+mark{background:#ffe08a;color:#000;padding:0 2px}
+body.night mark{background:#7a6410;color:#fff}
+#topbtn{position:fixed;right:14px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;z-index:60;display:none;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+@media(min-width:700px){body{max-width:720px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="titlebar">
+    <h1>考研政治速记三合一</h1>
+    <div class="tools">
+      <button onclick="fsDown()" title="缩小字号">A−</button>
+      <button onclick="fsUp()" title="放大字号">A+</button>
+      <button onclick="toggleNight()" title="夜间模式">◐</button>
+    </div>
+  </div>
+  <div class="tabs"><button class="tab on" data-tab="0" onclick="switchTab(0)">分析题·7页纸</button><button class="tab" data-tab="1" onclick="switchTab(1)">选择题考点</button><button class="tab" data-tab="2" onclick="switchTab(2)">时政必考</button></div>
+</div>
+<div class="doc on" data-doc="0"><div class="subbar"><span>27考点 · 骨架+口诀</span><span><button onclick="toggleAll(0)">展开全部</button></span></div><div class="searchbox"><input id="s0" type="search" placeholder="搜索关键词，如 党性 / 遵义 / APEC"><button onclick="doSearch(0)">搜索</button></div><div class="note" id="note0"><b>最快4小时：</b>2h输入＋2h闭卷默写，次日1h只补卡壳点。别逐字背，背骨架+口诀。</div><details class="mks"><summary><span class="badge"></span>34题 · 马原（6 考点）主线：世界是物质的 → 实践认识世界 → 真理与价值 → 科技 → 矛盾 → 联系发展</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>实践与认识的关系、认识的本质及发展规律</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>实践决定认识（4 个身份），认识反过来作用实践，本质是能动反映，规律是循环往复。</div>
+      <div class="keys"><span>来源</span><span>动力</span><span>标准</span><span>目的</span><span>对促错阻</span><span>能动反映</span><span>循环上升</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>实践是"原力"——<b>来源、动力、标准、目的</b>；认识会反作用——<b>对促错阻</b>；本质是"能动反映"；规律是"实践—认识—再实践"永无止境。</div>
+      <div class="plain"><span class="lb">大白话：</span>认识从干活中来、为干活服务、靠干活检验；正确的想法帮你干事，错的想法坏事；人不是照镜子，是带着目的去反映；认识—实践来回折腾，没完没了往上走。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">02</span>实践标准的确定性与不确定性</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>一分为二看实践标准——既是唯一最终标准，又有历史局限；方法上既坚持又别僵化。</div>
+      <div class="keys"><span>唯一性</span><span>最终性</span><span>局限性</span><span>待续检验</span><span>反主观独断</span><span>反僵化</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>确定＝<b>唯一、最终</b>；不确定＝<b>局限、待续检验</b>；方法＝<b>坚持实践别独断，也别僵化求速成</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>实践是检验真理的唯一、最后标准，这点没得说；但每次具体实践都有局限，今天验证过的以后还得接着验。所以既不能凭主观拍板，也不能把一时一地的结果当成永恒真理。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">03</span>真理与价值的辩证关系原理及价值评价</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>成功实践＝真理尺度＋价值尺度统一；价值评价评的是主客体关系，根本标准是人民利益。</div>
+      <div class="keys"><span>真理尺度</span><span>价值尺度</span><span>两尺度统一</span><span>客观性</span><span>主体性</span><span>多维性</span><span>历史性</span><span>人民利益</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>真理问"对不对"，价值问"值不值"，<b>成功＝两者合一</b>；价值四性＝<b>客、主、多、史</b>；评价看两头——<b>客体现状＋主体需要</b>；标准只有一个——<b>人民利益</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>做事既要合规律（对），又要合需要（值），两者都占才成功。评价一个东西好不好，既看它本身啥样，也看谁在评、需要啥；科学评价归根到底看是否有利于人民。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">04</span>科学技术（人工智能）在社会发展中的作用</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>科技是强大杠杆 → 带来三方面变革 → AI 是双刃剑 → 靠制度和正确运用趋利避害。</div>
+      <div class="keys"><span>强大杠杆</span><span>生产方式</span><span>生活方式</span><span>思维方式</span><span>双刃剑</span><span>主客观条件</span><span>制度保障</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>科技是<b>杠杆</b>，带来<b>三变——生产、生活、思维</b>；AI 是<b>双刃剑</b>，利弊看条件；<b>制度作保障，科技为人类</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>科技是推动社会的大杠杆，改变了怎么生产、怎么生活、怎么想问题。AI 既造福也可能添乱，关键看怎么用、有没有合理的制度管着，最终要让它为人类服务。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">05</span>矛盾的同一性和斗争性原理</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>矛盾有两属性——同一（依存贯通）、斗争（排斥分离）；一个促转化，一个促质变；看问题要两面兼顾。</div>
+      <div class="keys"><span>同一性</span><span>斗争性</span><span>依存贯通</span><span>排斥分离</span><span>相互转化</span><span>量变质变</span><span>相辅相成</span><span>相反相成</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>同一＝<b>依存、贯通、能转化</b>；斗争＝<b>排斥、分离、促质变</b>；看问题既<b>相辅相成</b>，又<b>相反相成</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>对立的两面既互相依存、还能互相转化（同一性），又互相排斥、较劲推动变化（斗争性）。所以看人看事，既要看到"合作互相成就"，也要看到"竞争推动发展"。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">06</span>事物辩证法中的联系与发展的原理</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>联系有四性、世界是整体；发展是前进上升的运动；方法是用历史的眼光看过去现在未来。</div>
+      <div class="keys"><span>客观性</span><span>普遍性</span><span>多样性</span><span>条件性</span><span>统一整体</span><span>前进上升</span><span>过程</span><span>过去现在未来</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>联系四性＝<b>客观、普遍、多样、条件</b>；世界是<b>统一整体</b>；发展＝<b>前进上升</b>的运动；看问题穿越<b>过去—现在—未来</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>万事万物互相联系，这种联系是客观、普遍、多样、有条件的，整个世界是一张网。发展不是原地打转，而是往前向上。看问题要有历史眼光——知道从哪来、看现在、想将来。</div>
+    </div></div></details><details class="xs"><summary><span class="badge"></span>35题 · 新思想（7 考点）主线：从严治党 → 党建历程 → 党建思想地位 → 新质生产力 → 科技自立自强 → 两个毫不动摇</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>为什么"全面从严治党"／"两个永远在路上"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>形势变了＋使命重大＋长期执政难 → 必须全面从严治党、自我革命，两个永远在路上。</div>
+      <div class="keys"><span>四大考验</span><span>四种危险</span><span>赶考之路</span><span>大党独有难题</span><span>历史教训</span><span>两个永远在路上</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>为什么严？<b>考验危险在、赶考任务重、长期执政难</b>——所以<b>全面从严治党＋自我革命，两个永远在路上</b>。考验＝执改市外；危险＝精能脱消。</div>
+      <div class="plain"><span class="lb">大白话：</span>外面环境和党内情况都变了，考验危险一直在；党还挑着民族复兴的重担，赶考路没走完；要长期执政就得解决大党独有的难题。所以从严管党、自我革命，一天都不能松。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">02</span>党的建设伟大工程如何推进马克思主义中国化时代化</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>按时间线三段走——毛泽东思想建党 → 改革开放制度建党 → 新时代自我革命。</div>
+      <div class="keys"><span>毛泽东·思想建党</span><span>改革开放·制度建党</span><span>三个代表</span><span>先进性建设</span><span>习近平党建思想</span><span>自我革命</span><span>跳出周期率第二答案</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>毛</b>——思想建党、先锋队性质；<b>改</b>——制度建党、三个代表、先进性；<b>新时代</b>——习近平党建思想、自我革命、跳出历史周期率第二个答案、引领社会革命。</div>
+      <div class="plain"><span class="lb">大白话：</span>党建中国化是三步接力：毛主席开头抓思想建党保证革命胜利；改革开放后转向制度建党、提三个代表、抓先进性；新时代形成习近平党建思想，靠自我革命破解大党难题，找到了跳出历史周期率的第二个答案。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">03</span>习近平党建思想的历史地位</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>回答了一个重大时代课题，换来五个"定位"。</div>
+      <div class="keys"><span>时代课题</span><span>丰富发展建党学说</span><span>两个结合</span><span>集体智慧结晶</span><span>新思想重要组成</span><span>根本遵循行动指南</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>回答<b>一个课题</b>（建设什么样的长期执政马政党、怎样建设），换来<b>五个定位</b>：丰富建党学说、两个结合成果、集体智慧结晶、新思想组成、根本遵循。</div>
+      <div class="plain"><span class="lb">大白话：</span>它回答了"要建设什么样的长期执政的马克思主义政党、怎么建设"这个大问题，因此丰富发展了党建学说，是两个结合的成果、集体智慧的结晶，属于习近平新时代中国特色社会主义思想，是党建的根本遵循。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">04</span>为什么"发展新质生产力是高质量发展的内在要求和重要着力点"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>高质量是首要任务 → 新质生产力＝创新主导＋三高＋三变革 → 落到现代化。</div>
+      <div class="keys"><span>首要任务</span><span>创新主导</span><span>高科技高效能高质量</span><span>摆脱传统方式</span><span>质量效率动力三变革</span><span>现代化产业体系</span><span>新格局</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>高质量是<b>首要任务</b>；新质生产力＝<b>创新主导＋三高＋三变革（质量、效率、动力）</b>；落脚到<b>产业体系、新格局、人民、现代化</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>高质量发展是全面建设现代化的头等任务。新质生产力靠创新打头，高科技、高效能、高质量，摆脱老路子，推动质量、效率、动力三个变革，最后支撑起现代化。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">05</span>高水平科技自立自强对中国式现代化的战略意义</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>四个动词串起来——是关键、支撑发展、保障安全、增进民生。</div>
+      <div class="keys"><span>关键</span><span>支撑高质量发展</span><span>新质生产力</span><span>保障国家安全</span><span>自主可控</span><span>增进民生福祉</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>四个词＝<b>关键</b>（现代化靠科技）、<b>支撑</b>（高质量发展、新质生产力、三变革）、<b>保障</b>（国家安全、核心技术自主可控）、<b>增进</b>（民生福祉、以人民为中心）。</div>
+      <div class="plain"><span class="lb">大白话：</span>现代化关键在科技；科技撑起高质量发展、催生新质生产力；核心技术自己掌握才能保安全；从高端医疗到数字生活，科技还让老百姓日子更好。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">06</span>统筹发展和安全，看科技自立自强的必要性</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>总论（安全是前提、发展是保障）→ 发展面（核心动力）→ 安全面（国之利器）→ 结论。</div>
+      <div class="keys"><span>安全是前提</span><span>发展是保障</span><span>核心动力</span><span>基础研究</span><span>国之利器</span><span>破解卡脖子</span><span>以发展促安全</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>安全是前提、发展是保障</b>；发展上它是<b>核心动力</b>，安全上它是<b>国之利器（破解卡脖子）</b>；结论＝<b>以发展促安全、以安全保发展</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>发展和安全互为条件，缺一不可。从发展看，科技自立自强是核心动力，靠基础研究催生新动能；从安全看，科技是国之利器，能破解"卡脖子"、保住产业链。所以用它把发展和安全串起来。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">07</span>为什么坚持和落实"两个毫不动摇"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>两个都是重要组成和基础 → 公有巩固发展、非公鼓励支持引导 → 二者相辅相成。</div>
+      <div class="keys"><span>重要组成部分</span><span>重要基础</span><span>巩固发展公有制</span><span>主体地位</span><span>国有主导</span><span>鼓励支持引导非公</span><span>六个重要力量</span><span>相辅相成</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>两个都是<b>重要组成＋重要基础</b>；公有<b>巩固发展</b>（主体＋主导→制度保证、执政保证），非公<b>鼓励支持引导</b>（稳定、税收、就业、创新、金融、发展"六个重要"）；二者<b>相辅相成、相得益彰</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>公有制和非公有制都是社会主义市场经济的重要部分、发展基础。公有制要巩固（主体地位、国有主导不能动摇），非公要鼓励支持引导（它贡献稳定、税收、就业、创新、金融、增长）。两者功能不同、互相补充，谁也替代不了谁。</div>
+    </div></div></details><details class="sg"><summary><span class="badge"></span>36题 · 史纲（5 考点）主线：长征（落脚点/出发点/永远在路上）→ 辛亥革命 → 孙中山与共产党 → 105年成就</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>长征胜利：既是"落脚点"又是"出发点"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>落脚点看"活下来"（火种＋陕北基地），出发点看"向前走"（毛核心＋北上抗日＋新局面）。</div>
+      <div class="keys"><span>第五次反围剿失败</span><span>保存火种</span><span>陕北新基地</span><span>毛泽东为核心</span><span>北上抗日</span><span>新局面</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>落脚点</b>＝保存火种＋陕北新基地（生存发展）；<b>出发点</b>＝毛泽东核心＋北上抗日＋新局面（胜利前进）。</div>
+      <div class="plain"><span class="lb">大白话：</span>反围剿失败后革命快没立足之地了，长征胜利保住了革命火种、在陕北有了新根据地，这是"落脚点"；长征路上形成了以毛泽东为核心的领导集体、定下北上抗日，革命翻开新一页，这是"出发点"。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">02</span>如何理解"长征永远在路上"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>新起点 → 每代人有每代人的长征路（中国梦）→ 靠长征精神 → 有领航指引。</div>
+      <div class="keys"><span>两个一百年新起点</span><span>每代人每条路</span><span>中国梦</span><span>伟大斗争</span><span>长征精神</span><span>党中央领航</span><span>新思想指引</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>胜利只是<b>新起点</b>；每代人有每代人的路，我们这代通向<b>两个一百年＋中国梦</b>；走好它需要<b>长征精神</b>，有<b>党中央领航＋新思想指引</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>长征胜利不是终点，是新起点。每代人都有自己的长征路，我们这代人的目标是民族复兴。路上还有不少硬骨头要啃，得继续发扬长征精神；有党中央领航和新思想指引，肯定能走好。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">03</span>结合辛亥革命背景，分析其失败原因</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>背景（矛盾激化＋新政破产＋资产阶级上台）→ 四个"没有" → 任务没完成。</div>
+      <div class="keys"><span>社会矛盾激化</span><span>清末新政破产</span><span>民族资产阶级上台</span><span>没有正确道路和领导</span><span>没有彻底纲领</span><span>没有发动群众</span><span>没有坚强政党</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>失败在<b>四个没有</b>——<b>没道路领导、没彻底纲领（反帝反封建）、没发动群众、没坚强政党</b>；结果<b>没改变社会性质、没完成历史任务</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>辛亥革命是矛盾激化、清末新政破产的必然结果，民族资产阶级登上了台。但它没找到正确道路和领导力量、没提出彻底的反帝反封建纲领、没发动群众、没有坚强政党，所以没改变半殖民地半封建的性质，也没完成民族独立、人民解放的任务。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">04</span>共产党人是孙中山革命事业"最坚定的支持者、最忠诚的合作者、最忠实的继承者"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>三个"最"：支持者（纲领合作大革命）＋合作者/继承者（用民族、民权、民生三民主义串）。</div>
+      <div class="keys"><span>反帝反封建纲领</span><span>国共合作</span><span>统一战线</span><span>大革命</span><span>民族→独立解放</span><span>民权→社会主义制度</span><span>民生→建设改革小康</span><span>三个最</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>支持者</b>＝纲领＋合作＋统一战线＋大革命；<b>合作者/继承者</b>用三民主义串：<b>民族→独立解放，民权→社会主义制度，民生→建设改革小康</b>；结论＝三个"最"。</div>
+      <div class="plain"><span class="lb">大白话：</span>建党初就提反帝反封建纲领、和国民党合作、搞统一战线和大革命，这是"支持"；孙中山的民族、民权、民生思想，共产党都继承了——民族上实现独立解放，民权上建立社会主义制度，民生上搞建设、改革、全面小康。所以是三个"最"。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">05</span>105年奋斗的伟大成就及优秀特质</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>四阶段成就 → 五句意义 → 七条特质 → 三个定位。</div>
+      <div class="keys"><span>四阶段成就</span><span>改变人民命运</span><span>开辟复兴道路</span><span>显示马义生命力</span><span>影响世界进程</span><span>锻造伟大政党</span><span>七条特质</span><span>密码标志原因</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>成就<b>四阶段</b>；意义<b>五句话</b>——改命运、开道路、显马义、响世界、锻政党；特质<b>七短语</b>——真理、人民、使命、主动、潮流、斗争、自身；定位<b>三个</b>——密码、标志、原因。</div>
+      <div class="plain"><span class="lb">大白话：</span>105年干了四件大事（新民主主义革命、社会主义革命和建设、改革开放、新时代），从根本上改变了中国和中国人民。党有七条优秀特质，这是党"为什么能"的密码、区别于其他党的标志、历史和人民选择它的根本原因。</div>
+    </div></div></details><details class="df"><summary><span class="badge"></span>37题 · 德法（5 考点）主线：个人与社会 → 青年担当 → 两组辩证关系 → 理想信念 → 道德核心原则</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>万能模板：个人与社会的辩证关系</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>对立统一 → 核心是利益关系（根本一致）→ 靠社会进步实现自我 → 得其大者兼其小。</div>
+      <div class="keys"><span>对立统一</span><span>依存制约促进</span><span>个人利益与社会利益</span><span>根本一致</span><span>有机统一</span><span>人的社会性</span><span>得其大者兼其小</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>个人社会<b>对立统一</b>；核心是<b>利益关系（根本一致、有机统一）</b>；靠<b>社会进步实现自我</b>；<b>得其大者兼其小，在贡献中成长</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>个人和社会相互依存、相互促进，最根本的是利益关系——在社会主义社会两者根本一致。社会利益不是个人利益的简单相加。人只有在推动社会进步中才能发展自己，所以把个人追求融入社会，"大局顾好了，小我也成了"。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">02</span>模板：新时代青年的担当与责任</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>三同打头（历史、祖国、人民）→ 理想 → 核心价值观 → 道德 → 模范 → 法治。</div>
+      <div class="keys"><span>与历史同向</span><span>与祖国同行</span><span>与人民同在</span><span>理想信念</span><span>核心价值观·扣扣子</span><span>崇德向善</span><span>见贤思齐</span><span>尊法学法守法用法</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>三同</b>（历史同向、祖国同行、人民同在）＋<b>理想</b>＋<b>核心价值观（扣扣子、信仰者传播者践行者）</b>＋<b>道德</b>＋<b>模范（见贤思齐）</b>＋<b>法治（尊学守用）</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>青年要顺应历史、跟上祖国、贴近人民；树立崇高理想，把个人进步和祖国繁荣绑一起；用社会主义核心价值观扣好人生第一粒扣子；崇德向善、向模范学习；学好法治、尊法学法守法用法。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">03</span>个人价值与社会价值、个人理想与社会理想的辩证关系</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>两组关系：价值组（自我必要、社会是基础）＋理想组（社会指引、个人体现）。</div>
+      <div class="keys"><span>自我价值·必要条件</span><span>社会价值·基础</span><span>决定满足程度</span><span>社会理想·规定指引</span><span>个人理想·体现</span><span>凝练升华</span><span>融入国家民族</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span><b>价值</b>：自我是必要条件，社会是<b>基础</b>（满足多少看社会）；<b>理想</b>：社会理想<b>规定指引、是凝练升华</b>，个人理想<b>体现</b>它，融入国家民族才成现实。</div>
+      <div class="plain"><span class="lb">大白话：</span>自我价值是个人生存发展的必要条件，但社会价值才是基础——你能从社会得到多少满足，取决于你对社会的贡献。社会理想指引个人理想，个人理想体现社会理想；只有把个人理想融入国家和民族事业，才能真正实现。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">04</span>简述理想信念的意义</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>先总说（指引方向、决定成败、内在动力）→ 四个作用。</div>
+      <div class="keys"><span>指引方向</span><span>决定成败</span><span>内在动力</span><span>昭示目标</span><span>精神支柱</span><span>催生动力</span><span>提高境界</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>总说＝<b>指引方向、决定成败、内在动力</b>；四个作用＝<b>昭示目标、提供支柱、催生动力、提高境界</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>理想信念是人生发展的内在动力，指引方向、决定成败。它告诉你为啥奋斗（目标）、撑住你扛过考验（支柱）、推着你往前走（动力）、让你境界更高（境界）。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">05</span>社会主义道德建设的核心和原则</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>核心＝为人民服务（三依据）＋原则＝集体主义（三点）。</div>
+      <div class="keys"><span>核心·为人民服务</span><span>经济基础客观要求</span><span>市场经济健康要求</span><span>先进性广泛性统一</span><span>原则·集体主义</span><span>辩证统一</span><span>集体高于个人</span><span>保障正当利益</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>核心＝<b>为人民服务</b>（三个依据）；原则＝<b>集体主义</b>（三点：<b>辩证统一、集体利益高于个人、保障个人正当利益</b>）。</div>
+      <div class="plain"><span class="lb">大白话：</span>道德建设的核心是为人民服务，这是经济基础、人际关系和市场经济健康发展的客观要求，也是先进性广泛性的统一。原则是集体主义：集体和个人利益辩证统一、集体利益高于个人利益、同时保障个人的正当利益。</div>
+    </div></div></details><details class="dd"><summary><span class="badge"></span>38题 · 当代（4 考点）主线：国际形势 → AI 全球治理 → 中美关系 → 四大全球倡议</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>简述当前国际形势新演变（背景类通用）</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>两个层次——十五五的"变与乱"＋大变局的"两面"→ 人类站在十字路口。</div>
+      <div class="keys"><span>百年变局加速</span><span>科技革命</span><span>地缘冲突</span><span>单边霸权</span><span>大国博弈</span><span>多极化不可逆</span><span>风险危机增多</span><span>十字路口</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>两个层次——十五五的<b>"变＋乱"</b>（变局、科技革命、地缘冲突、单边霸权、大国博弈），大变局的<b>"两面"</b>（多极化等潮流不可逆 vs 风险危机增多），结论＝<b>人类站在十字路口</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>世界正经历百年未有之大变局：一边是力量对比调整、科技革命、地缘冲突、霸权抬头、大国博弈；另一边是多极化全球化等潮流挡不住，但风险危机也在增多。世界充满希望也有挑战，人类又到了十字路口。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">02</span>AI 发展不应是独奏，而应是全球合作的交响曲</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>为什么（全球议题、反霸权）→ 怎么走（多边共治）→ 中国方案（公共产品提供者）。</div>
+      <div class="keys"><span>全球性科技议题</span><span>发展权益</span><span>共同安全</span><span>人类福祉</span><span>反霸权封锁单边</span><span>摒弃零和</span><span>多边共治共赢</span><span>中国方案</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>为什么＝<b>AI 是全球议题（权益、安全、福祉），反霸权封锁单边</b>；怎么走＝<b>摒弃零和、多边共治、互利共赢</b>；中国＝<b>公共产品提供者：治理倡议＋国际决议＋普惠计划＋"人工智能+"＋合作组织</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>AI 是全人类的科技议题，关系各国权益、安全和福祉，不能搞科技霸权、封锁、单边主义；正确路子是摒弃零和、多边协同、全球共治。中国是负责任大国，提出治理倡议、推动国际决议、发布普惠计划和"人工智能+"倡议、倡议成立合作组织，贡献中国方案。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">03</span>中美"建设性战略稳定关系"新定位如何跨越"修昔底德陷阱"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>破什么（陷阱＝误判＋零和）→ 立什么（新定位）→ 结论（不是宿命，可跨越）。</div>
+      <div class="keys"><span>战略误判</span><span>零和博弈</span><span>相互尊重</span><span>和平共处</span><span>合作共赢</span><span>合作为主竞争有度</span><span>元首沟通</span><span>可以跨越</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>陷阱本质是<b>误判＋零和</b>；新定位＝<b>相互尊重、和平共处、合作共赢</b>（合作为主、竞争有度、分歧可控、和平可期），靠<b>元首沟通＋协商机制</b>；结论＝<b>不是宿命，可以跨越</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>"修昔底德陷阱"本质是大国互相误判、玩零和游戏。中美新定位是相互尊重、和平共处、合作共赢，以合作为主、竞争有度、分歧可控，靠元首沟通和协商化解分歧。所以这陷阱不是历史宿命，只要相互尊重、管控分歧、真诚沟通就能跨越。</div>
+    </div>
+
+    <div class="card"><h3><span class="idx">04</span>如何理解"全球倡议彰显中国担当"</h3>
+      <div class="logic"><span class="lb">一句话逻辑：</span>身份（常任理事国）→ 四大倡议（发展安全文明治理）→ 三个"站在" → 落到命运共同体。</div>
+      <div class="keys"><span>安理会常任理事国</span><span>一带一路</span><span>四大全球倡议</span><span>发展安全文明治理</span><span>稳定与确定性</span><span>三个站在</span><span>共商共建共享</span><span>命运共同体</span></div>
+      <div class="mnemonic"><span class="lb">口诀：</span>身份＝<b>安理会常任理事国</b>；四大倡议＝<b>发展、安全、文明、治理</b>（外加一带一路）；四维度注入<b>稳定与确定性</b>，<b>三个站在</b>（历史正确、人类进步、多边主义）；落到<b>共商共建共享＋命运共同体</b>。</div>
+      <div class="plain"><span class="lb">大白话：</span>中国是联合国安理会常任理事国，履行国际责任，提出了"一带一路"和全球发展、安全、文明、治理四大倡议。这四个倡议从四个维度给动荡的世界注入稳定和确定性，中国站在历史正确、人类进步、多边主义一边，主张团结合作，最终推动构建更公正的治理体系和人类命运共同体。</div>
+    </div></div></details></div>
+<div class="doc" data-doc="1"><div class="subbar"><span>200+条 · 判断词+陷阱</span><span><button onclick="toggleAll(1)">展开全部</button></span></div><div class="searchbox"><input id="s1" type="search" placeholder="搜索关键词，如 党性 / 遵义 / APEC"><button onclick="doSearch(1)">搜索</button></div><div class="note" id="note1"><b>最快3-5小时：</b>选择题是再认型，只抓判断词+陷阱。命题人爱在'唯一/都是/决定一切'上设坑。</div><details class="mks"><summary><span class="badge"></span>第一部分 · 马原选择题哲学（认同39条＋反对15条）· 政经32条 · 科社10条</summary><div class="sbody"><div class="blk"><h3>一、哲学 · 认同观点（必背，记住正确说法）</h3>
+      <div class="line">1. <b>物质第一性</b>，意识是物质的反映；意识对物质有<b>能动反作用</b>。</div>
+      <div class="line">2. 时空：<b>具体形态有限</b>，<b>整个物质世界无限</b>。</div>
+      <div class="line">3. <b>运动绝对</b>，<b>静止相对</b>；静止是运动的衡量尺度；运动是物质的存在方式。</div>
+      <div class="line">4. <b>物质是运动的载体</b>；运动着的物质之外无他物。</div>
+      <div class="line">5. 意识有<b>能动性、创造性</b>；意识与物质、思维与存在有<b>同一性</b>（可知论）。</div>
+      <div class="line">6. 实践是<b>人的存在方式</b>，是社会生活的本质，是认识的来源、动力、目的、检验标准。</div>
+      <div class="line">7. 认识本质是<b>主体对客体的能动反映</b>；感性→理性是第一次飞跃，理性→实践是第二次飞跃。</div>
+      <div class="line">8. <b>真理与价值</b>：成功实践既遵循真理尺度，又符合价值尺度。</div>
+      <div class="line">9. 社会存在决定社会意识；社会意识有<b>相对独立性</b>，对社会存在有能动反作用。</div>
+      <div class="line">10. 生产力是社会发展<b>最终决定力量</b>；生产关系一定要适合生产力状况。</div>
+      <div class="line">11. 人民群众是历史的创造者；杰出人物不能决定历史总进程和总方向。</div>
+      <div class="line">12. 科技是<b>先进生产力的集中体现和主要标志</b>，是<b>双刃剑</b>。</div>
+      <div class="line">13. 社会基本矛盾：<span class="num">生产力与生产关系、经济基础与上层建筑</span>。</div>
+      <div class="line">14. 马克思主义哲学 = 唯物论＋辩证法＋实践＋认识论＋历史唯物主义。</div>
+    </div>
+
+    <div class="blk"><h3>二、哲学 · 反对观点（必背15条，排除错误选项）★优先背</h3>
+      <div class="trap"><span class="t">全是错话，看到就排除：</span></div>
+      <div class="line">1. <b>世界不能被认识／不能被完全认识</b> —— 错（可知论）。</div>
+      <div class="line">2. <b>意识第一性、物质第二性；意识决定物质；思维决定存在</b> —— 全错。</div>
+      <div class="line">3. <b>意识是物质；意识与物质完全等同；精神力量可以代替物质力量</b> —— 全错。</div>
+      <div class="line">4. <b>时空有限／时空是主观的</b> —— 错（时空客观，具体有限、整体无限）。</div>
+      <div class="line">5. <b>意识是大脑产生的特殊物质</b> —— 错（意识是物质的反映，不是物质）。</div>
+      <div class="line">6. <b>否定是绝对的、主观任意的、外力对事物的消灭</b> —— 全错（辩证否定是自我否定）。</div>
+      <div class="line">7. <b>感性认识高级、理性认识基础</b> —— 错（反过来）。</div>
+      <div class="line">8. <b>规律是目的、无意的力量；规律随认识变化；人能创造／改变／消灭规律</b> —— 全错（规律客观）。</div>
+      <div class="line">9. <b>科技是历史变革中唯一决定力量</b> —— 错（"唯一"是陷阱）。</div>
+      <div class="line">10. <b>地理环境决定论、人口决定论、文化决定论</b> —— 全错。</div>
+      <div class="line">11. <b>英雄创造历史</b> —— 错；人民群众才是创造者。</div>
+      <div class="line">12. <b>历史人物对历史发展的作用都是积极的</b> —— 错。</div>
+      <div class="line">13. <b>存在的都是合理的</b> —— 错。</div>
+      <div class="line">14. <b>只强调必然否认偶然</b> —— 错。</div>
+      <div class="line">15. <b>相对主义诡辩论（只认运动否认静止）／形而上学（只认静止否认运动）</b> —— 全错。</div>
+    </div>
+
+    <div class="blk"><h3>三、政治经济学（必背32条）</h3>
+      <div class="line">1. 商品二因素：<b>使用价值</b>（有用性）＋<b>价值</b>（无差别劳动，本质属性）。</div>
+      <div class="line">2. 劳动二重性：<b>具体劳动</b>（自然属性，创造使用价值）＋<b>抽象劳动</b>（社会属性，创造价值）。政治经济学枢纽。</div>
+      <div class="line">3. 商品价值量由<b>社会必要劳动时间</b>决定，与<b>社会劳动生产率成反比</b>。</div>
+      <div class="line">4. 私有制商品经济基本矛盾：<b>私人劳动与社会劳动的矛盾</b>。</div>
+      <div class="line">5. 劳动力成为商品条件：劳动者<b>自由人</b>＋<b>一无所有</b>，必须出卖劳动力。</div>
+      <div class="line">6. 剩余价值：<b>由雇佣工人创造</b>、被资本家<b>无偿占有</b>的超过劳动力价值的价值。</div>
+      <div class="line">7. 绝对剩余价值（延长工作日）／相对剩余价值（提高劳动生产率）——<b>相对剩余价值是个别资本家追求超额剩余价值的结果</b>。</div>
+      <div class="line">8. 资本积累源泉＝<b>剩余价值</b>；资本积聚＝资本积累的结果。</div>
+      <div class="line">9. 资本有机构成 <span class="num">c:v</span>；剩余价值率 <span class="num">m′=m/v</span>；利润率 <span class="num">p′=m/(c+v)</span>。</div>
+      <div class="line">10. 资本主义基本矛盾：<b>生产资料资本主义私人占有与生产社会化</b>。</div>
+      <div class="line">11. 国家垄断资本主义＝<b>国家政权＋私人垄断资本</b>融合。</div>
+      <div class="line">12. 垄断<b>没有消除竞争</b>，而是与竞争并存（高频陷阱）。</div>
+      <div class="line">13. 金融自由化与金融创新是金融垄断资本形成壮大的重要制度条件。</div>
+      <div class="line">14. 当代资本主义新变化根本原因：<b>科技革命和生产力发展</b>。</div>
+    </div>
+
+    <div class="blk"><h3>四、科学社会主义（必背10条）</h3>
+      <div class="line">1. 空想社会主义局限：只看到资本主义必然灭亡的命运，<b>找不到实现理想的现实道路</b>。</div>
+      <div class="line">2. <span class="num">1848年2月</span>《共产党宣言》发表 → 标志<b>科学社会主义产生</b>。</div>
+      <div class="line">3. <b>巴黎公社</b> —— 无产阶级革命和无产阶级专政的第一次伟大尝试。</div>
+      <div class="line">4. <span class="num">1921年3月</span>俄共十大 → 战时共产主义政策过渡到<b>新经济政策</b>。</div>
+      <div class="line">5. 苏联模式<b>不是社会主义唯一模式</b>，各国应从本国实际出发。</div>
+      <div class="line">6. 社会主义发展道路多样性的原因：生产力状况、历史文化传统、时代和实践的不断发展。</div>
+      <div class="line">7. 马克思主义经典作家预见未来社会的<b>方法论原则</b>：揭示一般规律／剖析旧世界／立足揭示未来社会一般特征／不细节描绘。</div>
+      <div class="line">8. <b>人的自由而全面的发展</b> —— 马克思主义追求的根本价值目标，共产主义社会根本特征。</div>
+    </div></div></details><details class="mxt"><summary><span class="badge"></span>第二部分 · 毛中特选择题毛泽东思想 · 新民主主义革命 · 社会主义改造 · 邓小平理论</summary><div class="sbody"><div class="skip">第七章"三个代表"、第八章"科学发展观"原PDF标注"此章不考"，已剔除。</div>
+
+    <div class="blk"><h3>一、毛泽东思想及其历史地位</h3>
+      <div class="line">萌芽 <span class="num">1921–1927</span>（大革命）→ 初步形成 <span class="num">1927–1935</span>（农村包围城市）→ 成熟 <span class="num">1935–1945</span>（系统阐述）→ 继续发展 <span class="num">1945–1976</span>。</div>
+      <div class="line"><span class="num">1938</span> 六届六中全会《论新阶段》→ 首次提出<b>"马克思主义中国化"</b>命题。</div>
+      <div class="line"><span class="num">1945</span> 中共七大 → 毛泽东思想<b>确立为党的指导思想</b>。</div>
+      <div class="line">三大法宝：<b>统一战线、武装斗争、党的建设</b>。</div>
+      <div class="line">三大法宝出处 <span class="num">1939</span>《〈共产党人〉发刊词》。</div>
+      <div class="line">活的灵魂：<b>实事求是、群众路线、独立自主</b>。</div>
+      <div class="line">精髓：<b>实事求是</b>。萌芽标志 = 分清敌友、提出新民主主义革命基本思想。</div>
+    </div>
+
+    <div class="blk"><h3>二、新民主主义革命理论</h3>
+      <div class="line">总路线：<b>无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义</b>的革命。</div>
+      <div class="line">首要问题＝<b>分清敌友</b>；基本问题＝<b>农民问题</b>；中心问题＝<b>无产阶级领导权</b>。</div>
+      <div class="line">性质：<b>资产阶级民主主义革命</b>（不是社会主义革命）。</div>
+      <div class="line">三大纲领：政治——各革命阶级联合专政；经济——没收地主土地归农民、没收官僚资本归国家、保护民族工商业；文化——民族的科学的大众的。</div>
+      <div class="line">工农武装割据：<b>土地革命（基本内容）＋武装斗争（主要形式）＋农村根据地（战略阵地）</b>。</div>
+      <div class="line">"星星之火可以燎原"回答<b>"红旗能打多久"</b>。</div>
+      <div class="line">两头小中间大：两头＝无产阶级和地主大资产阶级；中间＝农民、小资产阶级、其他中间阶级。</div>
+    </div>
+
+    <div class="blk"><h3>三、社会主义改造理论</h3>
+      <div class="line">新民主主义社会性质：<b>非独立、过渡性</b>；属于社会主义体系。</div>
+      <div class="line">建国初五种经济成分：<b>国营经济（领导）、个体经济（主体）</b>、私人资本主义、合作社经济、国家资本主义。</div>
+      <div class="line">过渡时期总路线：<b>"一化三改"（一体两翼）</b> —— 社会主义工业化＋对农业、手工业、资本主义工商业的改造。</div>
+      <div class="line">农业合作化三形式：<b>互助组（萌芽）→ 初级社（半社会主义）→ 高级社（完全社会主义）</b>。</div>
+      <div class="line">资本主义工商业改造：<b>和平赎买</b>；初级形式委托加工、计划订货、统购包销、经销代销；高级形式公私合营。</div>
+    </div>
+
+    <div class="blk"><h3>四、社会主义建设道路初步探索</h3>
+      <div class="line"><span class="num">1956</span>《论十大关系》→ 探索中国自己社会主义建设道路的标志。</div>
+      <div class="line">十大关系基本方针：<b>调动一切积极因素为社会主义服务</b>。</div>
+      <div class="line">中共八大主要矛盾：<b>先进工业国要求与落后农业国现实之间的矛盾；经济文化迅速发展需要与不能满足需要之间的矛盾</b>。</div>
+      <div class="line">八字方针：<b>调整、巩固、充实、提高</b>。</div>
+    </div>
+
+    <div class="blk"><h3>五、中国特色社会主义理论体系形成发展</h3>
+      <div class="line"><span class="num">1982</span> 十二大 → 首次提出<b>"建设有中国特色的社会主义"</b>。</div>
+      <div class="line"><span class="num">1987</span> 十三大 → 系统论述社会主义初级阶段理论，概括<b>"一个中心、两个基本点"</b>基本路线。</div>
+      <div class="line"><span class="num">1992</span> 南方谈话 → 邓小平理论集大成之作；<b>十四大</b>高度评价邓小平贡献。</div>
+      <div class="line"><span class="num">1997</span> 十五大 → 正式提出"邓小平理论"概念并<b>写入党章</b>。</div>
+    </div>
+
+    <div class="blk"><h3>六、邓小平理论</h3>
+      <div class="line">首要基本问题：<b>什么是社会主义、怎样建设社会主义</b>。</div>
+      <div class="line">根本原则：<b>公有制＋共同富裕</b>。精髓：<b>解放思想、实事求是</b>。</div>
+      <div class="line">社会主义本质：<b>解放和发展生产力，消灭剥削，消除两极分化，最终达到共同富裕</b>。</div>
+      <div class="line">"三个有利于"：是否有利于发展社会主义社会生产力、增强综合国力、提高人民生活水平。</div>
+      <div class="line">计划和市场<b>都是经济手段</b>，不是划分社会制度的标志。</div>
+      <div class="line">"一国两制"从解决<b>台湾问题</b>开始，先用于解决香港、澳门问题。</div>
+    </div></div></details><details class="xs"><summary><span class="badge"></span>第三部分 · 新思想选择题导论＋17章，按主题压缩为判断词</summary><div class="sbody"><div class="blk"><h3>导论 · 总纲</h3>
+      <div class="line">时代背景：<b>百年未有之大变局加速演进</b>；中华民族伟大复兴进入关键时期。</div>
+      <div class="line"><b>两个结合</b>：马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合。</div>
+      <div class="line"><b>"十个明确""十四个坚持""十三个方面成就"</b>概括新思想主要内容；<b>"六个必须坚持"</b>是世界观和方法论。</div>
+      <div class="line">六个必须坚持：<b>人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下</b>。</div>
+      <div class="line"><b>两个确立</b>：确立习近平同志党中央的核心、全党的核心地位；确立新思想的指导地位。</div>
+      <div class="line">历史地位：马克思主义中国化时代化<b>最新理论成果</b>；行动指南；根本遵循。</div>
+    </div>
+
+    <div class="blk"><h3>新时代坚持和发展中国特色社会主义</h3>
+      <div class="line">改革开放以来一切成就根本原因：<b>开辟了中国特色社会主义道路、形成了理论体系、确立了制度、发展了文化</b>。</div>
+      <div class="line">四位一体：<b>道路是实现途径，理论体系是行动指南，制度是根本保障，文化是精神力量</b>。</div>
+      <div class="line">四个自信：<b>道路、理论、制度、文化</b>；<b>文化自信是更基础、更广泛、更深厚的自信</b>。</div>
+      <div class="line">新时代我国社会主要矛盾：<b>人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾</b>。</div>
+      <div class="line">两个没有变：仍处于并将长期处于<b>社会主义初级阶段</b>的基本国情没变；世界最大发展中国家国际地位没变。</div>
+    </div>
+
+    <div class="blk"><h3>中国式现代化</h3>
+      <div class="line">本质要求：<b>坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态</b>。</div>
+      <div class="line">五大特征：<b>人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路</b>。</div>
+      <div class="line">两步走：<span class="num">2020–2035</span> 基本实现社会主义现代化；<span class="num">2035–本世纪中叶</span> 建成富强民主文明和谐美丽的社会主义现代化强国。</div>
+      <div class="line">最大优势：<b>中国共产党领导</b>。</div>
+    </div>
+
+    <div class="blk"><h3>党的全面领导 · 以人民为中心</h3>
+      <div class="line">最大国情＝<b>中国共产党领导</b>；最本质特征＝<b>中国共产党领导</b>；最大制度优势＝<b>中国共产党领导</b>。</div>
+      <div class="line">党是<b>最高政治领导力量</b>；<b>党中央集中统一领导是最高政治原则</b>。</div>
+      <div class="line">党的领导是<b>全面的、系统的、整体的</b>。</div>
+      <div class="line">人民立场是党的<b>根本政治立场</b>；群众满意是<b>最高裁决者和最终评判者</b>。</div>
+      <div class="line">群众路线是党的<b>生命线和根本工作路线</b>；调查研究是<b>获得真知灼见的源头活水</b>。</div>
+      <div class="line">共同富裕是<b>中国式现代化的本质要求</b>；是关系党执政基础的重大政治问题。</div>
+    </div>
+
+    <div class="blk"><h3>全面深化改革开放 · 高质量发展</h3>
+      <div class="line">改革开放是<b>决定当代中国命运的关键一招</b>；解放和发展社会生产力是鲜明特征和首要任务。</div>
+      <div class="line">改革：<b>改革是经济社会发展的强大动力，发展是解决一切经济社会问题的关键，稳定是改革发展的前提</b>。</div>
+      <div class="line">新发展理念：<b>创新、协调、绿色、开放、共享</b> —— 创新注重解决发展动力，协调注重解决不平衡，绿色注重人与自然和谐，开放注重内外联动，共享注重社会公平正义。</div>
+      <div class="line">全面建设社会主义现代化国家的<b>首要任务是高质量发展</b>；关键环节是<b>推动经济社会发展绿色化、低碳化</b>。</div>
+      <div class="line">新质生产力：<b>创新起主导作用，摆脱传统经济增长方式</b>；特点＝高科技、高效能、高质量；要素＝技术创新、产业深度融合。</div>
+      <div class="line">公有制主体＝<b>国有经济＋集体经济</b>，国有经济是国民经济<b>主导力量</b>。</div>
+      <div class="line">非公有制经济是<b>稳定经济、税收、就业创业、技术创新、金融发展</b>的重要力量。</div>
+    </div>
+
+    <div class="blk"><h3>教育科技人才 · 全过程人民民主</h3>
+      <div class="line">教育、科技、人才是全面建设社会主义现代化国家的<b>基础性、战略性支撑</b>。</div>
+      <div class="line">教育优先发展；<b>科技是第一生产力、人才是第一资源、创新是第一动力</b>。</div>
+      <div class="line">教育的<b>根本任务是立德树人</b>。</div>
+      <div class="line">全过程人民民主是社会主义民主政治的<b>本质属性</b>；<b>最广泛、最真实、最管用</b>。</div>
+      <div class="line">人民代表大会制度是<b>根本政治制度</b>；中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度是<b>基本政治制度</b>。</div>
+      <div class="line">全过程人民民主"四个统一"：过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一。</div>
+      <div class="line">爱国统一战线是<b>重要法宝</b>；<b>新的社会阶层也是中国特色社会主义事业建设者</b>。</div>
+    </div>
+
+    <div class="blk"><h3>全面依法治国 · 文化强国</h3>
+      <div class="line">全面依法治国<b>总抓手</b>＝建设中国特色社会主义法治体系。</div>
+      <div class="line">首先坚持<b>依宪治国、依宪执政</b>，把全面贯彻实施宪法作为首要任务。</div>
+      <div class="line">法治建设总目标 <span class="num">2035</span>：<b>法治国家、法治政府、法治社会基本建成</b>。</div>
+      <div class="line">基本格局：<b>科学立法、严格执法、公正司法、全民守法</b>。</div>
+      <div class="line">公正司法是维护社会公平正义的<b>最后一道防线</b>。</div>
+      <div class="line">文化繁荣兴盛是实现民族复兴的<b>精神支撑</b>；坚持正确政治方向是新闻舆论工作<b>第一位要求</b>。</div>
+      <div class="line">中华文化<b>连续性、创新性、统一性、包容性、和平性</b> —— 五个突出特性（高频多选）。</div>
+      <div class="line">文化产业坚持<b>社会效益首位</b>，社会效益和经济效益相统一。</div>
+    </div>
+
+    <div class="blk"><h3>民生 · 生态 · 国家安全 · 国防</h3>
+      <div class="line">收入分配是<b>民生之源</b>；<b>共享是全民共享、全面共享、共建共享、渐进共享</b>。</div>
+      <div class="line">基层治理是<b>国家治理的基石</b>；城乡社区是社会治理<b>最基本的单元</b>，联系服务群众的"最后一公里"。</div>
+      <div class="line">绿水青山就是金山银山；生态文明建设是<b>关系党的使命宗旨的重大政治问题</b>。</div>
+      <div class="line">总体国家安全观：<b>以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托</b>。</div>
+      <div class="line"><b>政治安全是国家安全的根本</b>；国家安全归根到底保障<b>人民利益</b>。</div>
+      <div class="line">党对军队绝对领导的<b>根本制度是军委主席负责制</b>；<b>政治建军是人民军队的立军之本</b>。</div>
+    </div>
+
+    <div class="blk"><h3>一国两制 · 外交 · 全面从严治党</h3>
+      <div class="line">"一国两制"根本宗旨＝<b>维护国家主权、安全、发展利益，保持香港澳门长期繁荣稳定</b>。</div>
+      <div class="line">"一国"是"两制"的<b>前提和基础</b>；"两制"从属并统一于"一国"。</div>
+      <div class="line">最大现实威胁＝<b>"台独"势力及其分裂活动</b>；<b>九二共识</b>是两岸和平发展的政治基础。</div>
+      <div class="line">走和平发展道路是新时代中国外交的<b>基本原则</b>。</div>
+      <div class="line">维护<b>国家主权、安全、发展利益</b>是我国对外工作的<b>出发点和落脚点</b>。</div>
+      <div class="line">党管党治党一贯要求和根本方针＝<b>党要管党、全面从严治党</b>。</div>
+      <div class="line">党的<b>政治建设</b>是根本性建设；<b>思想建设</b>是党的基础性建设；<b>作风问题核心是党同人民群众的关系问题</b>。</div>
+      <div class="line"><b>党的自我革命是跳出历史周期率的第二个答案</b>。</div>
+    </div></div></details><details class="sg"><summary><span class="badge"></span>第四部分 · 史纲选择题按时间线记：近代→探索→革命→建国→新时代</summary><div class="sbody"><div class="blk"><h3>一、进入近代（鸦片战争）</h3>
+      <div class="line">近代史起点＝<b>鸦片战争</b>。第一个不平等条约＝中英<b>《南京条约》</b>。</div>
+      <div class="line">同英国签<b>《虎门条约》</b>，同法国签<b>《黄埔条约》</b>。</div>
+      <div class="line">第一次反侵略武装斗争＝<b>三元里抗英</b>；第一次反侵略反封建斗争＝<b>太平天国农民起义</b>；第一次彻底反帝反封建运动＝<b>五四运动</b>。</div>
+      <div class="line">反侵略失败根本原因：<b>中华民族抗争（根本原因）＋列强之间有矛盾（重要原因）</b>；制度腐败是根本原因，技术落后是重要原因。</div>
+      <div class="line">近代社会主要矛盾：<b>帝国主义与中华民族（最主要）＋封建主义与人民大众</b>。</div>
+    </div>
+
+    <div class="blk"><h3>二、各阶层探索出路</h3>
+      <div class="line">太平天国纲领<b>《天朝田亩制度》</b>（最能体现农民理想）；<b>《资政新篇》</b>（第一个系统发展资本主义的方案，洪仁玕）。</div>
+      <div class="line">洋务运动：<b>起点</b>；根本目的<b>维护自身统治</b>；指导思想<b>中学为体、西学为用</b>（冯桂芬）；失败原因<b>封建性、依赖性、腐朽性</b>。</div>
+      <div class="line">戊戌维新：改良运动；失败原因<b>力量小、有历史局限性</b>；教训<b>软弱性、改良行不通，必须革命</b>。</div>
+    </div>
+
+    <div class="blk"><h3>三、辛亥革命</h3>
+      <div class="line">第一个资产阶级革命团体＝<b>兴中会</b>（1894，孙中山，檀香山）；第一个全国性资产阶级政党＝<b>中国同盟会</b>（东京）。</div>
+      <div class="line">三民主义＝<b>民族、民权、民生</b>。同盟会纲领：<b>驱除鞑虏，恢复中华，创立民国，平均地权</b>。</div>
+      <div class="line">第一部具有资产阶级共和国宪法性质法典＝<b>《中华民国临时约法》</b>。</div>
+      <div class="line">革命高潮＝<b>武昌起义</b>；旧民主主义革命终结标志＝<b>护法运动失败</b>。</div>
+    </div>
+
+    <div class="blk"><h3>四、中共成立与革命新局面</h3>
+      <div class="line">新文化运动标志 <span class="num">1915</span>，陈独秀创办<b>《青年》杂志</b>。</div>
+      <div class="line">第一个马克思主义者＝<b>李大钊</b>；五四运动导火索＝<b>巴黎和会</b>外交失败。</div>
+      <div class="line">中共一大 <span class="num">1921</span> 上海→嘉兴南湖；第一次提出反帝反封建民主革命纲领＝<b>中共二大</b>（<span class="num">1922</span>）。</div>
+      <div class="line">三大法宝首次明确＝<b>1939《〈共产党人〉发刊词》</b>。</div>
+      <div class="line">国民党一大 <span class="num">1924</span> → 第一次国共合作正式形成；政治基础＝<b>新三民主义</b>。</div>
+      <div class="line">大革命失败标志 <span class="num">1927</span>，四一二反革命政变；教训＝统一战线、武装斗争、党的建设、农民问题。</div>
+    </div>
+
+    <div class="blk"><h3>五、革命新道路</h3>
+      <div class="line">南昌起义 <span class="num">1927.8.1</span> → 打响武装反抗国民党第一枪，创建人民军队开端。</div>
+      <div class="line">秋收起义打出<b>"工农革命军"</b>旗帜；三湾改编确立<b>"党指挥枪"</b>建党建军根本原则。</div>
+      <div class="line">八七会议 → 毛泽东提出<b>"枪杆子里出政权"</b>；<b>《星星之火，可以燎原》</b>回答"红旗能打多久"。</div>
+      <div class="line">第一个农村根据地＝<b>井冈山</b>；第一个可以付诸实施的土地法＝<span class="num">1929</span><b>《兴国土地法》</b>。</div>
+      <div class="line">遵义会议 <span class="num">1935.1</span> → 生死攸关转折点，确立毛泽东在党和红军中的领导地位。</div>
+      <div class="line">土地革命前中期三次左倾错误：<span class="num">1927–1928</span>左倾盲动、<span class="num">1930</span>左倾冒险、<span class="num">1931–1935</span>左倾教条。</div>
+    </div>
+
+    <div class="blk"><h3>六、抗日战争</h3>
+      <div class="line">局部抗战起点＝<span class="num">1931</span> 九一八事变；全面抗战起点＝<span class="num">1937</span> 卢沟桥事变。</div>
+      <div class="line">抗日救亡运动新高潮标志＝<span class="num">1935</span> 一二·九运动。</div>
+      <div class="line">抗日民族统一战线初步形成＝<b>西安事变和平解决</b>（<span class="num">1936</span>）；<b>正式形成＝1937年9月蒋介石发表承认共产党地位的谈话</b>。</div>
+      <div class="line">国共合作抗日配合最好的战役＝<b>忻口会战</b>；重大胜利＝<b>平型关大捷</b>。</div>
+      <div class="line">毛泽东<b>《论持久战》《矛盾论》《实践论》</b>；《论持久战》提出<b>"兵民是胜利之本"</b>。</div>
+      <div class="line">延安整风 <span class="num">1942.2</span>，反对<b>主观主义、宗派主义、党八股</b>；<b>主观主义主要是教条主义和经验主义</b>。</div>
+      <div class="line">中共七大 <span class="num">1945</span> 延安 → 确立毛泽东思想为党的指导思想并<b>写入党章</b>。</div>
+    </div>
+
+    <div class="blk"><h3>七、新中国与社会主义建设</h3>
+      <div class="line"><span class="num">1945.8</span> 重庆谈判；双十协定 <span class="num">1945.10.10</span>。</div>
+      <div class="line"><span class="num">1947</span>《中国土地法大纲》→ 变地主土地所有制为<b>农民土地所有制</b>。</div>
+      <div class="line">七届二中全会 <span class="num">1949.3</span> → 提出<b>"两个务必"</b>，工作重心<b>由乡村转向城市</b>。</div>
+      <div class="line"><span class="num">1950</span>《中华人民共和国土地改革法》→ 实行农民土地所有制。</div>
+      <div class="line">抗美援朝胜利打破美军不可战胜神话；家中外五种经济成分：国营、个体、私人资本主义、合作社、国家资本主义。</div>
+      <div class="line">毛泽东对社会主义发展阶段划分：<b>不发达和比较发达</b>两个阶段。</div>
+    </div>
+
+    <div class="blk"><h3>八、改革开放与新时代（年份高频）</h3>
+      <div class="line"><span class="num">1978</span> 真理标准讨论 → 为实事求是思想路线提供思想理论准备；<b>十一届三中全会</b> → 改革开放和现代化建设新时期。</div>
+      <div class="line"><span class="num">1982</span> 十二大 → 最早提出"中国特色社会主义"；<span class="num">1987</span> 十三大 → 系统阐明初级阶段理论和基本路线。</div>
+      <div class="line"><span class="num">1992</span> 南方谈话＋十四大 → 提出建立<b>社会主义市场经济体制</b>目标。</div>
+      <div class="line"><span class="num">1997</span> 十五大 → 邓小平理论写入党章；<span class="num">2002</span> 十六大 → 三个代表写入党章。</div>
+      <div class="line"><span class="num">2007</span> 十七大 → 科学发展观写入党章＋构建和谐社会；<span class="num">2012</span> 十八大 → 科学发展观写入党章，提出"五位一体"总体布局。</div>
+      <div class="line"><span class="num">2017</span> 十九大 → 习近平新时代中国特色社会主义思想写入党章；<span class="num">2021</span> 建党100周年，宣告全面建成小康社会；<span class="num">2022</span> 二十大 → 以中国式现代化全面推进中华民族伟大复兴。</div>
+    </div></div></details><details class="df"><summary><span class="badge"></span>第五部分 · 思修法基选择题人生价值 · 理想信念 · 中国精神 · 核心价值观 · 道德 · 法治</summary><div class="sbody"><div class="blk"><h3>一、领悟人生真谛</h3>
+      <div class="line">人的本质＝<b>一切社会关系的总和</b>（马克思）。</div>
+      <div class="line">世界观决定人生观；<b>人生观核心是人生目的</b>。</div>
+      <div class="line">人生价值＝<b>自我价值＋社会价值</b>；人生真正的价值在于<b>对社会的贡献</b>，个人需要满足取决于<b>社会价值</b>。</div>
+      <div class="line">人生态度：<b>认真、务实、乐观、进取</b>。</div>
+    </div>
+
+    <div class="blk"><h3>二、理想信念 · 中国精神</h3>
+      <div class="line">理想按性质分<b>科学理想与非科学理想</b>；按层次分<b>崇高理想与一般理想</b>。</div>
+      <div class="line">理想特征：<b>超越性、实践性、时代性</b>；信念特征：<b>执着性、多样性</b>。</div>
+      <div class="line">理想作用：<b>昭示目标、提供精神支柱、催生动力、提高境界</b>。</div>
+      <div class="line">共同理想＝<b>和发展中国特色社会主义、实现中华民族伟大复兴</b>；远大理想＝<b>实现共产主义</b>。</div>
+      <div class="line">中国精神＝<b>民族精神（核心：爱国主义）＋时代精神（核心：改革创新）</b>。</div>
+      <div class="line">爱国主义既是<b>道德要求</b>，也是<b>政治原则和法律规范</b>。</div>
+      <div class="line">总体国家安全观<b>以人民安全为宗旨，以政治安全为根本</b>。</div>
+    </div>
+
+    <div class="blk"><h3>三、社会主义核心价值观</h3>
+      <div class="line">国家层面：<b>富强、民主、文明、和谐</b>。</div>
+      <div class="line">社会层面：<b>自由、平等、公正、法治</b>。</div>
+      <div class="line">个人层面：<b>爱国、敬业、诚信、友善</b>。</div>
+      <div class="line">社会主义核心价值观是<b>当代中国价值观念的集中体现</b>，反映人类社会发展进步的价值理念。</div>
+    </div>
+
+    <div class="blk"><h3>四、道德规范</h3>
+      <div class="line">道德属于<b>上层建筑</b>，是特殊的社会意识形态；<b>道德最主要功能是调节功能</b>。</div>
+      <div class="line">道德本质：<b>上层建筑＋社会意识形态</b>；道德根源＝<b>社会经济关系</b>。</div>
+      <div class="line">社会主义道德<b>核心＝为人民服务，原则＝集体主义</b>。</div>
+      <div class="line">社会公德：<b>文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法</b>。</div>
+      <div class="line">职业道德：<b>爱岗敬业、诚实守信、办事公道、热情服务、奉献社会</b>。</div>
+      <div class="line">家庭美德：<b>尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里互助</b>。</div>
+    </div>
+
+    <div class="blk"><h3>五、法治思想（18条高频）</h3>
+      <div class="line">法律由国家制定，体现<b>统治阶级的整体意志</b>（不是个人意志）。</div>
+      <div class="line">宪法是<b>根本法</b>，具有最高法律效力，是依法治国<b>总依据和基本途径</b>。</div>
+      <div class="line">宪法基本原则：<b>党的领导、人民主权、尊重和保障人权、法治原则、民主集中制</b>。</div>
+      <div class="line">国体＝<b>人民民主专政</b>；政体＝<b>人民代表大会制度</b>（根本政治制度）。</div>
+      <div class="line">全过程人民民主与<b>共同富裕</b>有关；<b>收入分配</b>是民生之源。</div>
+      <div class="line">全面依法治国总目标＝<b>建设中国特色社会主义法治体系</b>。</div>
+      <div class="line">法治思维内容：<b>法律至上、权力制约、公平正义、权利保障、正当程序</b>。</div>
+      <div class="line">权力制约四要求：<b>有权必有责、用权受监督、违法受追究</b>等。</div>
+      <div class="line"><b>公正司法是维护社会公平正义的最后一道防线</b>。</div>
+      <div class="line">宪法规定公民<b>基本义务</b>：<b>维护国家统一和全国各民族团结</b>。</div>
+    </div></div></details></div>
+<div class="doc" data-doc="2"><div class="subbar"><span>22条 · 分层+数字</span><span><button onclick="toggleAll(2)">展开全部</button></span></div><div class="searchbox"><input id="s2" type="search" placeholder="搜索关键词，如 党性 / 遵义 / APEC"><button onclick="doSearch(2)">搜索</button></div><div class="note" id="note2"><b>最快4-5小时：</b>性价比最高，建议先背。命门=数字(周年)+会议主题+几点主张。注意多处'答案见7页纸'。</div><details class="dm"><summary><span class="badge"></span>国内时政（一）· 二十届五中全会分析题＋选择题必考，考点最密集</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> 核心结论（选择题）</h3>
+      <div class="line">1. 会议全称＝<b>中国共产党第二十届中央委员会第五次全体会议</b>。</div>
+      <div class="line">2. <b>最重要成果</b>：审议通过<b>《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》</b>。</div>
+      <div class="line">3. 习近平党建思想回答的时代课题＝<b>建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党</b>。</div>
+      <div class="line">4. 全面从严治党<b>根本性任务＝增强党性</b>（<span class="tag t-must">单选概率最大</span>）；<b>关键＝从严治吏</b>。</div>
+      <div class="line">5. <b>重要方略＋反腐败基本方针</b>＝一体推进<b>不敢腐、不能腐、不想腐</b>。</div>
+      <div class="line">6. 长远之策、根本之策＝<b>加强党内法规制度建设</b>。</div>
+      <div class="line">7. 民主集中制是党的<b>根本组织原则和领导制度</b>。</div>
+      <div class="line">8. <b>两个跳出历史周期率的答案</b>：①让人民来监督政府；②自我革命。（<span class="tag t-multi">预防多选/大题</span>）</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-multi">预防多选</span> 数字清单（背"几个"和"哪几个"）</h3>
+      <div class="line"><b>"三个更加艰巨"</b>：①维护国家<b>主权、安全、发展利益</b>；②推动改革发展、维护社会<b>和谐稳定</b>；③保持党的<b>先进性和纯洁性</b>。</div>
+      <div class="line"><b>"三个着眼于"</b>：提高长期执政能力、保持先进性纯洁性、保持党同人民群众血肉联系。</div>
+      <div class="line"><b>自我革命"四自"</b>：自我<b>净化、完善、革新、提高</b>。</div>
+      <div class="line"><b>党的"四力"</b>：<b>政治领导力、思想引领力、群众组织力、社会号召力</b>。</div>
+      <div class="line"><b>七项原则</b>（持之以恒推进全面从严治党）：服务使命任务、政治建设为统领、全面从严、问题导向、守正创新、以上率下、依规治党。</div>
+      <div class="line">新时代全面从严治党意义：<b>开辟百年大党自我革命新境界；推动党和国家事业取得历史性成就、发生历史性变革；赢得强党强国的历史主动</b>。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-core">会默写</span> <span class="tag t-essay">预防大题</span> 习近平党建思想重大意义（原句）</h3>
+      <div class="mn">这一思想<b>丰富和发展了马克思主义建党学说</b>，是坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合推进党的理论创新的<b>重大成果</b>，是党和人民实践经验和集体智慧的<b>结晶</b>，是习近平新时代中国特色社会主义思想的<b>重要组成部分</b>，为深入推进新时代党的建设新的伟大工程提供了<b>根本遵循和行动指南</b>。</div>
+      <div class="sub">口诀：<b>丰富学说＋两个结合成果＋集体结晶＋重要思想组成＋根本遵循</b>（五个采分点）。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-essay">预防大题</span> 5 道预测题（背骨架，考场扩写）</h3>
+      <div class="line"><b>预测1：为什么党建思想是"两个结合"推进理论创新的重大成果？</b><br>
+        <span class="sub">四层：①坚守建党学说魂脉（基本原理）；②立足管党治党实际（回答时代课题）；③植根中华优秀传统文化（民本、尚贤、革故鼎新、崇廉修身）；④守正创新、深化执政规律认识（根本遵循）。</span></div>
+      <div class="line"><b>预测2：如何理解两个答案是党的独特创造？</b><br>
+        <span class="sub">①1945窑洞对，毛泽东第一个答案"让人民监督政府"，新路就是民主→制度化展开；②新时代提出第二个答案自我革命，开辟百年大党自我革命新境界、赢得强党强国历史主动（结合"三个更加艰巨"）。</span></div>
+      <div class="line"><b>预测3：为什么"增强党性是全面从严治党根本性任务"？</b><br>
+        <span class="sub">①党性是立身立业立言立德基石；②巩固长期执政地位看："四大考验""四种危险"长期复杂严峻，越形势复杂越要锤炼党性；③民族复兴看：越接近目标越要把党性修养作为终身课题。</span></div>
+      <div class="line"><b>预测4</b>：为什么"持之以恒推进全面从严治党"？（用预测3＋意义部分组合）<br>
+        <b>预测5</b>：党建伟大工程如何推进马克思主义中国化时代化？（此题也可在36题史纲设置，答案见7页纸）</div>
+    </div></div></details><details class="dm"><summary><span class="badge"></span>国内时政（二）· 105周年 + 长征90周年两个必考周年，分析题重灾区</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> 中国共产党成立 105 周年</h3>
+      <div class="sub">命题角度3个：</div>
+      <div class="line">① 阐述105年奋斗的伟大成就＋历史意义 → <b>答案见7页纸</b>（四阶段成就＋五句话意义）。</div>
+      <div class="line">② 分析党的<b>优秀特质／为什么能的关键密码</b> → <b>答案见7页纸</b>（七特质＋密码标志原因）。</div>
+      <div class="line">③ "时间不等人！历史不等人！"新征程如何坚定信心接续奋斗 → 用长征精神＋两个确立＋中国式现代化组合。</div>
+      <div class="tip"><b>省力提示：</b>这题答案和分析题那份7页纸完全重合，直接默写那份即可，不用重复背。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-must">必考</span> 纪念长征胜利 90 周年</h3>
+      <div class="line"><b>背景</b>（<span class="tag t-multi">预防单选</span>）："左"倾教条主义错误领导→第五次反"围剿"失败→生死存亡关头；<b>1934年10月至1936年10月</b>，红军第一、二、四方面军和第二十五军长征。</div>
+      <div class="line"><b>胜利意义</b>（<span class="tag t-multi">预防多选</span>）：宣告国民党消灭中共红军图谋彻底失败；胜利实现<b>北上抗日</b>战略转移；成功开创中国革命新局面。</div>
+      <div class="line"><b>遵义会议</b><span class="n">1935年1月</span>（<span class="tag t-multi">预防多选</span>）：事实上确立毛泽东在党中央和红军的领导地位；开始确立正确路线领导地位；开始形成以毛泽东为核心的党的第一代中央领导集体；开启党独立自主解决中国革命实际问题新阶段。</div>
+      <div class="line"><b>5道预测题</b>（<span class="tag t-essay">预防大题</span>）：①为什么是"新落脚点"又是"新出发点"；②"长征永远在路上"；③为什么"开启新的伟大进军"；④简述长征精神；⑤为什么"长征胜利是必然的"（制胜之道）。→ <b>答案见7页纸</b></div>
+    </div></div></details><details class="dm"><summary><span class="badge"></span>国内时政（三）· 习近平党建思想《通知》2026.6.18印发，多选与大题高频</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> 基本背景</h3>
+      <div class="line">全国党建工作座谈会 <span class="n">2026年6月15日</span> 在京召开；中央党建工作领导小组 <span class="n">6月18日</span> 印发《关于学习贯彻习近平党建思想的通知》。</div>
+      <div class="line"><b>学习贯彻的"三个有利于"</b>（<span class="tag t-multi">预防多选，只有3个正确选项</span>）：①推动全党深刻领悟"两个确立"决定性意义、坚决做到"两个维护"；②深化党的创新理论武装、提高思想理论水平；③持之以恒推进全面从严治党、推动中国式现代化行稳致远。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-multi">预防多选</span> 十四个"深刻领会"（科学内涵）</h3>
+      <div class="sub">这是密集多选点，记"坚持X是Y"的对应关系：</div>
+      <div class="line">党的领导是中国特色社会主义<b>最本质特征</b>；党中央集中统一领导是党的领导的<b>最高原则</b>；全面从严治党是新时代党建的<b>战略方针</b>；不忘初心牢记使命是党的<b>宗旨立场和价值取向</b>；政治建设为统领是<b>根本要求</b>；创新理论凝心铸魂是思想建设的<b>根本任务</b>；锤炼坚强党性党员干部的<b>终身课题</b>；健全上下贯通执行有力的组织体系是<b>优势力量所在</b>；建设堪当民族复兴重任的高素质干部队伍是<b>关键性问题</b>；作风建设常态化长效化是保持血肉联系的<b>有效途径</b>；严明纪律管全党治全党是<b>治本之策</b>；一体推进"三不腐"是<b>重要方略和基本方针</b>；制度治党依规治党是<b>长远和根本之策</b>；落实管党治党政治责任是<b>"牛鼻子"</b>。</div>
+      <div class="tip"><b>记法：</b>把"最本质、最高原则、战略方针、根本要求、根本任务、终身课题、治本之策、牛鼻子"这些<b>定位词</b>和前面的"坚持X"配对，命题人就在配对上做文章。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-multi">预防多选</span> 理论品格六个 + 实践基础四个</h3>
+      <div class="line"><b>理论品格（6个）</b>：坚定理想信念、高度历史主动、鲜明问题导向、强烈使命担当、深厚为民情怀、科学思想方法。</div>
+      <div class="line"><b>实践基础和理论渊源（4个）</b>：对新时代全面从严治党实践经验的概括凝练；对马克思主义建党学说的继承发展；对中华优秀传统文化的传承转化；对马克思主义政党经验教训的总结镜鉴。</div>
+    </div></div></details><details class="dm"><summary><span class="badge"></span>国内时政（四）· 孙中山诞辰160周年定位、贡献、遗产、新旧三民主义</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> 核心考点</h3>
+      <div class="line"><b>定位</b>：伟大的民族英雄、伟大的爱国主义者、中国民主革命的<b>伟大先驱</b>。</div>
+      <div class="line"><b>四点贡献</b>：①高举反封建专制旗帜，提出三民主义，率先喊出<b>"振兴中华"</b>；②传播革命思想、发动武装起义；③领导辛亥革命推翻君主专制，建立<b>亚洲第一个共和制国家</b>；④在中共和十月革命影响下，把旧三民主义发展为<b>新三民主义</b>，实行<b>联俄、联共、扶助农工</b>三大政策。</div>
+      <div class="line"><b>陷阱</b>：说孙中山"参与/发起/领导北伐战争"是<b>错误</b>选项（他1925年已逝，北伐1926年开始）。</div>
+      <div class="line"><b>"最中心最本质最伟大的遗产"</b>：<b>统一战线政策、三民主义政治纲领、艰苦奋斗精神</b>。</div>
+      <div class="line"><b>新旧三民主义</b>：旧＝民族民权民生，不彻底的反帝反封建纲领；新＝<span class="n">1924</span>国民党一大确立，增加反帝、平民共有民权、节制资本、耕者有其田；<b>是第一次国共合作的政治基础</b>。</div>
+      <div class="line"><b>辛亥革命评价</b>：进步性（推翻君主专制、民主共和观念深入人心）；局限性（未改变半殖民地半封建性质、未完成反帝反封建任务）；失败原因（民族资产阶级软弱妥协、缺坚强政党和武装、未发动工农）；结论（<b>资产阶级共和国方案在中国行不通</b>）。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-multi">预防多选</span> 新时代"六个学习、继承、发扬"</h3>
+      <div class="line">学习<b>爱国救国</b>精神 → 高扬爱国主义，爱国爱党爱社会主义统一。</div>
+      <div class="line">学习<b>心系民众</b>精神 → 人民至上，推动共同富裕。</div>
+      <div class="line">学习<b>追求真理</b>精神 → 坚持"两个结合"，推进理论创新。</div>
+      <div class="line">学习<b>百折不挠</b>精神 → 发扬斗争精神，增强斗争本领。</div>
+      <div class="line">学习<b>倡导团结</b>精神 → 坚持统一战线，巩固大团结。</div>
+      <div class="line">学习<b>胸怀天下</b>精神 → 全人类共同价值，人类命运共同体。</div>
+      <div class="sub"><b>大题</b>：①结合背景分析辛亥革命失败原因；②如何理解"三个最"（支持者、合作者、继承者）→ 答案见7页纸。</div>
+    </div></div></details><details class="dm"><summary><span class="badge"></span>国内时政（五）· 其他 9 条按重要性排序，多为选择题</summary><div class="sbody"><div class="blk"><h3><span class="tag t-multi">预防多选</span> 江泽民同志诞辰100周年</h3>
+      <div class="line">历史贡献5项：推动三个文明建设＋党建新进展；捍卫中国特色社会主义；开创全面改革开放新局面；实现人民生活<b>总体小康</b>；成功把中国特色社会主义推向21世纪。</div>
+      <div class="line"><span class="n">2002年11月</span>十六大将"三个代表"写入党章。它<b>进一步回答</b>什么是社会主义怎样建设社会主义，<b>创造性回答</b>建设什么样的党怎样建设党。</div>
+      <div class="line">崇高风范5项：坚定如磐的政治信仰、真挚深厚的为民情怀、与时俱进的创新精神、深谋远虑的战略思维、坚毅果敢的非凡胆略。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-must">必考</span> 加强基础研究座谈会（2026.4.30）</h3>
+      <div class="line">基础研究是<b>整个科学体系的源头、所有技术问题的总机关、全球科技竞争的前沿阵地</b>。</div>
+      <div class="line">衡量科技实力重要标准＝看<b>基础研究水平</b>。</div>
+      <div class="line"><b>"四个面向"</b>：面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生命健康。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-must">必考</span> 树立与践行正确政绩观</h3>
+      <div class="line">政绩观问题是<b>根本性问题</b>，关乎<b>立党为公、执政为民</b>。</div>
+      <div class="line">总要求＝<b>立党为公、为民造福、科学决策、真抓实干</b>；抓手＝<b>一体推进学查改</b>。</div>
+      <div class="line">创造经得起<b>实践、人民、历史</b>检验的实绩；推动"十五五"开好局起好步。</div>
+    </div>
+
+    <div class="blk"><h3>《关于发展新质生产力的意见》（中共中央、国务院印发）</h3>
+      <div class="line">发展新质生产力是推动高质量发展的<b>内在要求和重要着力点</b>。</div>
+      <div class="line">以科技创新为引领，以<b>全要素生产率大幅提升</b>为核心标志；推动技术革命性突破、生产要素创新性配置、产业深度转型升级。</div>
+      <div class="sub"><b>大题</b>：为什么是"内在要求和重要着力点" → 答案见7页纸。</div>
+    </div>
+
+    <div class="blk"><h3>两会三部新法（<span class="n">2026.3.12</span> 十四届全国人大四次会议通过）</h3>
+      <div class="line"><b>生态环境法典</b>：我国<b>第二部</b>以"法典"命名的法律，<span class="n">2026.8.15</span>施行。</div>
+      <div class="line"><b>民族团结进步促进法</b>：除宪法外<b>第四部</b>设置"序言"的法律，<span class="n">2026.7.1</span>施行；目的是把党在民族工作中的成果转化为国家意志，健全铸牢中华民族共同体意识制度机制。</div>
+      <div class="line"><b>国家发展规划法</b>：规范国家发展规划制定、保障实施的基本法律，公布之日起施行。</div>
+    </div>
+
+    <div class="blk"><h3>纪念类（年份对号入座）</h3>
+      <div class="line"><b>北伐战争100周年</b>：<span class="n">1926.7</span>开始，推翻北洋军阀；基本摧毁吴佩孚、孙传芳主力；上海工人<b>三次武装起义</b>是北伐时期工人运动最高峰。</div>
+      <div class="line"><b>十月革命110周年</b>（<span class="tag t-essay">预防大题</span>）：如何推动先进分子从资产阶级民主主义转向社会主义——①经济文化落后国家也能用社会主义思想指引解放；②苏俄反帝并以平等态度对待中国，推动社会主义思想传播；③工农兵广泛发动赢得胜利，给予新的革命方法启示。</div>
+      <div class="line"><b>建军100周年＋八七会议＋秋收起义三湾改编100周年</b>（<span class="tag t-must">必考</span>）：<br>
+        <span class="n">8.1</span>南昌起义——打响第一枪，独立领导革命战争、创建人民军队开端；<br>
+        <span class="n">8.7</span>八七会议（汉口）——批判陈独秀右倾错误，确定<b>土地革命和武装反抗国民党</b>总方针，由大革命失败到土地革命战争兴起的历史性转变；<br>
+        <span class="n">9.9</span>秋收起义——文家市决策<b>从进攻大城市转向农村</b>，是革命发展史上有决定意义的新起点；<br>
+        <span class="n">9.29</span>三湾改编——<b>支部建在连上</b>，确立党对军队的领导，建设新型人民军队重要开端。<br>
+        <span class="tip"><b>一句话串</b>：党对军队绝对领导的根本原则和制度——<b>发端于南昌起义，奠基于三湾改编，定型于古田会议</b>。</span></div>
+      <div class="line"><b>东京审判开庭80周年</b>（<span class="tag t-multi">预防多选</span>）：<span class="n">1946.5.3</span>开庭，11国司法力量，判处东条英机等<b>25名</b>甲级战犯；中国法官<b>梅汝璈</b>；"忘记过去的苦难可能招致未来的灾祸"。</div>
+    </div>
+
+    <div class="blk"><h3>2026年中央一号文件</h3>
+      <div class="line">主题（总抓手）＝<b>锚定农业农村现代化、扎实推进乡村全面振兴</b>；健全常态化精准帮扶机制、守牢不发生规模性返贫底线。</div>
+    </div></div></details><details class="intl"><summary><span class="badge"></span>国际时政（一）· APEC深圳峰会原文标注"第一重要！必考！"</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> APEC 2026（深圳）</h3>
+      <div class="line"><b>会议主题</b>（<span class="tag t-multi">预防16题单选</span>）＝<b>"建设亚太共同体，促进共同繁荣"</b>。</div>
+      <div class="line"><b>工商领导人峰会·四点主张</b>（<span class="tag t-multi">预防33题多选</span>）：①维护<b>和平稳定</b>大局；②搭建<b>开放合作</b>桥梁；③激发<b>创新增长</b>动力；④拓展<b>互利共赢</b>路径。</div>
+      <div class="line"><b>领导人非正式会议·四点建议</b>（<span class="tag t-multi">预防33题多选</span>）：①坚持<b>和衷共济</b>；②坚持<b>开放融通</b>；③坚持<b>开拓创新</b>；④坚持<b>包容发展</b>。</div>
+      <div class="line">发布《2026年亚太经合组织工商领导人峰会深圳倡议》——峰会创办<b>30年来首次以倡议形式</b>发布成果文件。</div>
+      <div class="line"><b>"三联通"</b>：巩固<b>硬联通</b>（基础设施网络）、增强<b>软联通</b>（政策监管协调）、密切<b>心联通</b>（商旅人员往来、人文交流）。</div>
+      <div class="tip"><b>别混：</b>四点主张＝和平稳定/开放合作/创新增长/互利共赢（工商峰会）；四点建议＝和衷共济/开放融通/开拓创新/包容发展（领导人会议）。两组都要记"四点"，注意区分场合。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-must">必考</span> 中俄美元首深圳会晤（2026.11.19）</h3>
+      <div class="line">三国最高领导人<b>有史以来首次聚首</b>，具有<b>开创性意义</b>；主题＝"维护世界和平，促进大国关系战略稳定"。</div>
+      <div class="line"><b>四点看法</b>：坚持<b>相互尊重、和平共处、合作共赢、对话协商</b>。</div>
+      <div class="line">发表《中俄美元首和平宣言》。</div>
+      <div class="mn"><b>38题大题</b>（高金良密押，背答案后三段足够）：为什么说首次聚首具有开创性意义／"大国良性互动不是选择题而是必答题"？<br>
+        <b>四段骨架</b>：①回顾历史——大国特殊重要作用，80多年前并肩奋战，"大国和则世界安，大国斗则世界乱"；②时代意义——百年变局下加强沟通管控分歧、应对全球挑战，引领多极化和国际关系民主化；③中国贡献——四点主张层层递进；④中国担当——推进中俄新时代全面战略协作伙伴关系、构建中美建设性战略稳定关系，形成"和平共处、总体稳定、均衡发展"大国关系格局。</div>
+    </div></div></details><details class="intl"><summary><span class="badge"></span>国际时政（二）· 其他 7 条数字＋主张清单为主</summary><div class="sbody"><div class="blk"><h3><span class="tag t-must">必考</span> 2026世界人工智能大会（上海，7.17–20）</h3>
+      <div class="line">习近平出席开幕式发表主旨讲话，<b>四点建议</b>（<span class="tag t-multi">预防33题多选</span>）：①坚持<b>开放共赢</b>，驱动创新发展；②强化<b>风险意识</b>，确保安全可控；③鼓励<b>包容并蓄</b>，促进文明互鉴；④倡导<b>和衷共济</b>，完善全球治理。</div>
+      <div class="line"><b>世界人工智能合作组织</b>在上海成立——<b>全球首个人工智能政府间国际组织</b>，是人工智能发展史上重要里程碑。</div>
+      <div class="sub"><b>大题</b>：①"中国智造"是又一亮丽名片；②AI不是独奏而是全球合作交响；③AI应成为人类可信工具 → 答案见7页纸＋选择题那份。</div>
+    </div>
+
+    <div class="blk"><h3><span class="tag t-must">必考</span> 中美关系</h3>
+      <div class="line">两国元首赞同将<b>"中美建设性战略稳定关系"</b>作为中美关系<b>新定位</b>；<span class="n">2026年9月</span>习近平访美，进一步丰富为<b>"基于尊重、公平、对等的建设性战略稳定关系"</b>。</div>
+      <div class="line"><b>三个没有变</b>：和平共处的<b>历史逻辑</b>没有变；人民友好交往的<b>良好愿望</b>没有变；国际社会对中美两国的<b>普遍期待</b>没有变。</div>
+      <div class="line"><b>四个维度</b>：合作为主的<b>积极稳定</b>、竞争有度的<b>良性稳定</b>、分歧可控的<b>常态稳定</b>、和平可期的<b>持久稳定</b>。</div>
+      <div class="sub"><b>大题</b>：如何跨越"修昔底德陷阱" → 答案见7页纸，直接默写。</div>
+    </div>
+
+    <div class="blk"><h3>上海合作组织成立25周年</h3>
+      <div class="line"><b>"上海精神"</b>＝互信、互利、平等、协商、尊重多样文明、谋求共同发展。</div>
+      <div class="line">正确共处之道＝<b>不结盟、不对抗、不针对第三方</b>。</div>
+      <div class="line"><b>四点主张</b>：坚持<b>发展优先</b>（共同繁荣）、<b>安全为要</b>（普遍安全）、<b>以人为本</b>（世代友好）、<b>对话协商</b>（公平有序治理）。</div>
+    </div>
+
+    <div class="blk"><h3>全球治理倡议白皮书</h3>
+      <div class="line"><b>四个"最"</b>：最根本＝维护联合国权威和地位；最关键＝大国展现责任担当；最需要＝各国团结合作；最紧迫＝弥补和平与发展赤字。</div>
+      <div class="line"><b>三个维护</b>：以联合国为核心的国际体系、以国际法为基础的国际秩序、以联合国宪章宗旨和原则为基础的国际关系基本准则，<b>而不是另起炉灶</b>。</div>
+      <div class="line"><b>四大全球倡议</b>：以发展促繁荣、以安全保稳定、以文明增互信、以治理求公正。</div>
+    </div>
+
+    <div class="blk"><h3>世界数据组织（WDO）在北京成立</h3>
+      <div class="line"><span class="n">2026.3.30</span>成立；性质＝专业性、<b>非政府、非营利性</b>国际团体。</div>
+      <div class="line">宗旨＝<b>"弥合数据鸿沟、释放数据价值、繁荣数字经济"</b>。</div>
+    </div>
+
+    <div class="blk"><h3>"大金砖合作"中国印记</h3>
+      <div class="line"><span class="n">2026.9.12</span>新德里，金砖领导人第十八次会晤，讲话《共担时代责任 勇做先锋力量》。</div>
+      <div class="line"><b>"四个先锋"</b>：促进创新发展的先锋、维护和平稳定的先锋、推动文明互鉴的先锋、改革完善全球治理的先锋。</div>
+      <div class="line"><b>五项倡议</b>：人工智能开源普惠、贸易投资便利化、数字产业合作、智能制造合作、科技育才。</div>
+      <div class="line"><span class="n">2027年</span>中国接任金砖主席国，主办第十九次会晤，开启新的<b>"金色十年"</b>。</div>
+    </div></div></details></div>
+<button id="topbtn" onclick="window.scrollTo(0,0)">↑</button>
+<script>
+var cur=0;
+function switchTab(i){
+  cur=i;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.tab===i)});
+  document.querySelectorAll('.doc').forEach(function(d){d.classList.toggle('on',+d.dataset.doc===i)});
+  localStorage.setItem('pol_tab',i);
+  window.scrollTo(0,0);
+}
+function toggleAll(i){
+  var ds=document.querySelectorAll('.doc[data-doc="'+i+'"] details');
+  var hasClose=Array.prototype.some.call(ds,function(d){return !d.open});
+  ds.forEach(function(d){d.open=hasClose});
+}
+function fsUp(){var b=document.body;var s=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('--fs',Math.min(s+1,24)+'px');localStorage.setItem('pol_fs',Math.min(s+1,24));}
+function fsDown(){var b=document.body;var s=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('--fs',Math.max(s-1,14)+'px');localStorage.setItem('pol_fs',Math.max(s-1,14));}
+function toggleNight(){document.body.classList.toggle('night');localStorage.setItem('pol_night',document.body.classList.contains('night')?'1':'0');}
+function doSearch(i){
+  var q=document.getElementById('s'+i).value.trim();
+  document.querySelectorAll('.doc[data-doc="'+i+'"] mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});
+  if(!q)return;
+  var root=document.querySelector('.doc[data-doc="'+i+'"]');
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[],n;
+  while(n=walker.nextNode()){if(n.nodeValue.indexOf(q)>=0&&n.parentElement.tagName!=='SCRIPT')nodes.push(n)}
+  nodes.forEach(function(node){
+    var sp=document.createElement('span');var parts=node.nodeValue.split(q);
+    parts.forEach(function(p,j){sp.appendChild(document.createTextNode(p));if(j<parts.length-1){var m=document.createElement('mark');m.textContent=q;sp.appendChild(m)}});
+    node.parentNode.replaceChild(sp,node);
+    var d=sp.closest('details');if(d)d.open=true;
+  });
+}
+window.addEventListener('scroll',function(){document.getElementById('topbtn').style.display=window.scrollY>300?'block':'none'});
+(function(){
+  var t=localStorage.getItem('pol_tab');if(t!==null)switchTab(+t);
+  var f=localStorage.getItem('pol_fs');if(f)document.body.style.setProperty('--fs',f+'px');
+  if(localStorage.getItem('pol_night')==='1')document.body.classList.add('night');
+})();
+</script>
+</body>
+</html>
