@@ -64,6 +64,14 @@ summary .badge{display:inline-block;width:8px;height:8px;border-radius:50%;margi
 mark{background:#ffe08a;color:#000;padding:0 2px}
 body.night mark{background:#7a6410;color:#fff}
 #topbtn{position:fixed;right:14px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;z-index:60;display:none;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.srclinks{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.srctitle{font-size:14px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.srclinks a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srclinks a:last-child{border-bottom:none}
+.snum{color:#fff;background:var(--mks);border-radius:6px;padding:1px 7px;font-size:12px;flex-shrink:0}
+.sname{flex:1}
+.ssize{color:var(--sub);font-size:12px;flex-shrink:0}
+.sarrow{color:var(--sub);font-size:18px;flex-shrink:0}
 @media(min-width:700px){body{max-width:720px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}}
 </style>
 </head>
@@ -78,6 +86,12 @@ body.night mark{background:#7a6410;color:#fff}
     </div>
   </div>
   <div class="tabs"><button class="tab on" data-tab="0" onclick="switchTab(0)">分析题·7页纸</button><button class="tab" data-tab="1" onclick="switchTab(1)">选择题考点</button><button class="tab" data-tab="2" onclick="switchTab(2)">时政必考</button></div>
+</div>
+<div class="srclinks">
+  <div class="srctitle">原始 PDF 源文件 · 点开看完整原文</div>
+  <a href="politics-src/01-7page.pdf" target="_blank" rel="noopener"><span class="snum">01</span><span class="sname">密押七页纸 · 分析题默写稿</span><span class="ssize">5 MB</span><span class="sarrow">›</span></a>
+  <a href="politics-src/02-choice.pdf" target="_blank" rel="noopener"><span class="snum">02</span><span class="sname">政治选择题背诵考点</span><span class="ssize">15 MB</span><span class="sarrow">›</span></a>
+  <a href="politics-src/03-shizheng.pdf" target="_blank" rel="noopener"><span class="snum">03</span><span class="sname">时政必考 10 页纸</span><span class="ssize">0.8 MB</span><span class="sarrow">›</span></a>
 </div>
 <div class="doc on" data-doc="0"><div class="subbar"><span>27考点 · 骨架+口诀</span><span><button onclick="toggleAll(0)">展开全部</button></span></div><div class="searchbox"><input id="s0" type="search" placeholder="搜索关键词，如 党性 / 遵义 / APEC"><button onclick="doSearch(0)">搜索</button></div><div class="note" id="note0"><b>最快4小时：</b>2h输入＋2h闭卷默写，次日1h只补卡壳点。别逐字背，背骨架+口诀。</div><details class="mks"><summary><span class="badge"></span>34题 · 马原（6 考点）主线：世界是物质的 → 实践认识世界 → 真理与价值 → 科技 → 矛盾 → 联系发展</summary><div class="sbody"><div class="card"><h3><span class="idx">01</span>实践与认识的关系、认识的本质及发展规律</h3>
       <div class="logic"><span class="lb">一句话逻辑：</span>实践决定认识（4 个身份），认识反过来作用实践，本质是能动反映，规律是循环往复。</div>
