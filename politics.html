@@ -73,6 +73,30 @@ body.night mark{background:#7a6410;color:#fff}
 .ssize{color:var(--sub);font-size:12px;flex-shrink:0}
 .sarrow{color:var(--sub);font-size:18px;flex-shrink:0}
 @media(min-width:700px){body{max-width:720px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}}
+
+/* 下载折叠块：按钮式，覆盖全局 summary 的 + 号 */
+.dlbox{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 12px 12px;overflow:hidden}
+.dlbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 13px;position:relative;font-weight:400;font-size:14px;background:linear-gradient(90deg,rgba(37,99,235,.08),transparent);transition:background .18s}
+.dlbox>summary::-webkit-details-marker{display:none}
+.dlbox>summary:before,.dlbox[open]>summary:before{content:none;display:none}
+.dlbox>summary:hover,.dlbox>summary:active{background:linear-gradient(90deg,rgba(37,99,235,.16),transparent)}
+.dl-ico{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:var(--mks);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.dl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dl-txt b{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.dl-txt small{font-size:12px;font-weight:400;color:var(--sub);line-height:1.3}
+.dl-chev{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;transition:transform .22s,background .18s}
+.dl-chev:after{content:"";width:7px;height:7px;border-right:2px solid var(--mks);border-bottom:2px solid var(--mks);transform:rotate(45deg) translate(-1px,-1px)}
+.dlbox[open] .dl-chev{transform:rotate(180deg);background:var(--keybg)}
+.dl-body{padding:2px 12px 12px;border-top:1px solid var(--line)}
+.dl-body .srclinks{margin-top:12px}
+.dl-body .srclinks:last-child{margin-bottom:0}
+/* 题目卡片：统一可点击反馈，+ 号改为圆形按钮，避免贴字 */
+details>summary{transition:background .15s}
+details>summary:hover{background:var(--bg)}
+details>summary:before{content:"+";position:absolute;left:10px;top:12px;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mks);font-size:13px;font-weight:600;line-height:15px;text-align:center}
+details[open]>summary:before{content:"−";line-height:14px}
+.dlbox>summary:before,.dlbox[open]>summary:before{content:none;display:none}
+
 </style>
 </head>
 <body>
@@ -87,7 +111,7 @@ body.night mark{background:#7a6410;color:#fff}
   </div>
   <div class="tabs"><button class="tab on" data-tab="0" onclick="switchTab(0)">分析题·7页纸</button><button class="tab" data-tab="1" onclick="switchTab(1)">选择题考点</button><button class="tab" data-tab="2" onclick="switchTab(2)">时政必考</button><button class="tab" data-tab="3" onclick="switchTab(3)">专业课·满分答卷</button><button class="tab" data-tab="4" onclick="switchTab(4)">专业课·精简版</button><button class="tab" data-tab="5" onclick="switchTab(5)">专业课·完整版</button></div>
 </div>
-<details class="srclinks" style="margin:10px 12px;padding:0"><summary style="padding:10px 14px;font-size:14px;list-style:none;cursor:pointer">下载文件 / 原始 PDF 源文件 <span style="color:var(--sub);font-size:12px">（点开）</span></summary><div style="padding:0 14px 10px"><div class="srclinks">
+<details class="dlbox"><summary><span class="dl-ico">↓</span><span class="dl-txt"><b>下载文件 / 原始 PDF 源文件</b><small>3 个 Word 文档 + 3 个 PDF · 点击展开</small></span><span class="dl-chev"></span></summary><div class="dl-body"><div class="srclinks">
   <div class="srctitle">下载文件 · Word 文档（点击下载）</div>
   <a href="major54-answer.docx" download><span class="snum">满</span><span class="sname">专业课 · 满分答卷（54题）</span><span class="ssize">DOCX</span><span class="sarrow">›</span></a>
   <a href="major54-lite.docx" download><span class="snum">简</span><span class="sname">专业课 · 精简版（54题）</span><span class="ssize">DOCX</span><span class="sarrow">›</span></a>
