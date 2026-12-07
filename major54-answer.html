@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>专业课·54题满分答卷</title>
+<style>
+
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#22252a;--sub:#6b7280;--line:#e6e8ec;
+  --mks:#2563eb;--mxt:#c0392b;--xs:#b45309;--sg:#0f766e;--df:#6d28d9;--dm:#c0392b;--intl:#2563eb;
+  --keybg:#fff3cd;--key:#8a5a00;--trapbg:#fdecea;--trap:#c0392b;--tipbg:#fdf5e8;--mn:#6d28d9;--mnbg:#f3eefe;
+  --fs:17px;--top:104px;
+}
+body.night{
+  --bg:#16181d;--card:#21242b;--ink:#e8eaed;--sub:#9aa0aa;--line:#383c45;
+  --keybg:#4a3b12;--key:#ffd97a;--trapbg:#4a1f1f;--trap:#ff9b9b;--tipbg:#3a3018;--mn:#c4a8ff;--mnbg:#332a45;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.75;padding-top:var(--top)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px 0}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.titlebar h1{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px;flex-shrink:0}
+.tools button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;min-width:34px;height:30px;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tools button:active{background:var(--keybg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:18px;padding:5px 14px;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--mks);color:#fff;border-color:var(--mks)}
+.doc{display:none;padding:12px}
+.doc.on{display:block}
+.subbar{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:12px;padding:2px 4px 10px}
+.subbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 12px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:15px;font-weight:600;position:relative;padding-left:30px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";position:absolute;left:12px;top:11px;color:var(--sub);font-weight:400;font-size:18px;line-height:1}
+details[open] summary:before{content:"−"}
+summary .badge{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.mks summary .badge{background:var(--mks)}.mxt summary .badge{background:var(--mxt)}.xs summary .badge{background:var(--xs)}
+.sg summary .badge{background:var(--sg)}.df summary .badge{background:var(--df)}.dm summary .badge{background:var(--dm)}.intl summary .badge{background:var(--intl)}
+.sbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.line{font-size:var(--fs);padding:5px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:none}
+.line b{background:var(--keybg);color:var(--key);padding:0 4px;border-radius:3px}
+.sub{font-size:14px;color:var(--sub);margin:4px 0}
+.blk h3{font-size:15px;margin:12px 0 4px;color:var(--ink)}
+.tip,.trap,.mn{background:var(--tipbg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}
+.trap{background:var(--trapbg);border-left:3px solid var(--trap)}
+.trap .t,.trap b{color:var(--trap)}
+.mn{background:var(--mnbg);border-left:3px solid var(--mn)}
+.mn b{color:var(--mn)}
+.skip{background:var(--bg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px;color:var(--sub)}
+.tag{border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;margin-right:4px}
+.t-must{background:var(--trapbg);color:var(--trap)}.t-multi{background:var(--tipbg);color:var(--xs)}
+.t-essay{background:var(--mnbg);color:var(--mn)}.t-core{background:var(--keybg);color:var(--key)}
+.n{color:var(--mks);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;color:var(--sub)}
+.note b{color:var(--ink)}
+.searchbox{display:flex;gap:6px;margin-bottom:12px}
+.searchbox input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px}
+.searchbox button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px;font-size:14px}
+mark{background:#ffe08a;color:#000;padding:0 2px}
+body.night mark{background:#7a6410;color:#fff}
+#topbtn{position:fixed;right:14px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;z-index:60;display:none;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.srclinks{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.srctitle{font-size:14px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.srclinks a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srclinks a:last-child{border-bottom:none}
+.snum{color:#fff;background:var(--mks);border-radius:6px;padding:1px 7px;font-size:12px;flex-shrink:0}
+.sname{flex:1}
+.ssize{color:var(--sub);font-size:12px;flex-shrink:0}
+.sarrow{color:var(--sub);font-size:18px;flex-shrink:0}
+@media(min-width:700px){body{max-width:720px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="titlebar">
+    <h1>专业课·54题满分答卷</h1>
+    <div class="tools">
+      <button onclick="fsDown()" title="缩小字号">A−</button>
+      <button onclick="fsUp()" title="放大字号">A+</button>
+      <button onclick="toggleNight()" title="夜间模式">◐</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="location.href='major54-answer.html'">满分答卷</button>
+    <button class="tab" onclick="location.href='major54-lite.html'">精简版</button>
+    <button class="tab" onclick="location.href='major54.html'">完整版</button>
+    <button class="tab" onclick="location.href='politics.html'">返回考研政治</button>
+  </div>
+</div>
+<div class="srclinks">
+  <div class="srctitle">使用方法：每题是完整成句的满分答卷，可直接誊写卷面；点题目展开/收起，A± 调字号，◐ 切夜间。</div>
+</div>
+<div class="searchbox"><input id="s0" type="search" placeholder="搜索关键词，如 资本形成 / 村民自治"><button onclick="doSearch()">搜索</button></div>
+<div class="subbar"><span>共 54 题 · 最小字数满分答卷</span><span><button onclick="toggleAll()">展开全部</button></span></div>
+<div class="doc on">
+<div class="srctitle" style="margin-top:18px;font-size:15px;color:var(--mks)">发展经济学</div>
+<details><summary>1. 资本形成的含义</summary><div class="sbody"><div class="line">资本形成是将社会部分资源抽调出来增加资本品存量、使未来消费扩张成为可能的过程。第一，它从生产力角度即与经济增长的关系上定义，而非从生产关系界定，属中性概念。第二，广义包括物质资本和人力资本，即在技能、教育、健康等方面的投资，狭义仅指物质资本。第三，实体是机器、工具设备、厂房、建筑物、交通工具等长期耐用的生产资料，包括固定资产和生产必需存货，不含金融资本。第四，它是投资的结果，来源于生产超过当前消费的剩余即储蓄，是对当前消费的节省，剩余经投资转化为耐用资本。</div></div></details>
+<details><summary>2. 发展中国家教育面临的问题及对策</summary><div class="sbody"><div class="line">教育决定人力资本形成和经济发展水平。问题有五：一是公共教育费用增长快、人均低，占GDP达4%，人均低于100美元；二是结构不合理，偏重高教、忽视基础教育；三是内容脱节，照搬发达国家体制，脱离农村需要；四是体制扩大不平等，按收入而非择优录取，免费高教补贴富人；五是过度发展致知识失业与人才浪费。对策核心是提高投资效率：一是调整方向，放慢高教、加快中小学和乡村小学，预算用于初等教育；二是缩小城乡差距，推行成本回收与学生信贷；三是重视非正规教育；四是教育机会限额分配，保证低收入家庭学生比例接近人口比例。</div></div></details>
+<details><summary>3. 国家创新体系分析方法的共同特点及特征</summary><div class="sbody"><div class="line">国家创新体系从系统论角度考察创新的交互反馈过程，焦点是国民经济。第一，共同特点：各国专业化程度不同；知识重要；知识当地化、不易转移；知识嵌入行为者与企业惯例；核心是关系与交互作用，创新是集体行为，须考虑要素关系。第二，区别于新制度经济学：制度与创新研究紧密结合；继承古典经济学重生产的传统，不以交换为核心；以演化经济学而非新古典经济学为基础。第三，系统观突破静态创新观：科技是累积不可逆的组织复杂性过程，创新含增量创新，对发展中国家指本国&quot;新&quot;的内容，主体由企业、科研机构、学校、中介、使用者构成。</div></div></details>
+<details><summary>4. 农业在经济发展中的作用</summary><div class="sbody"><div class="line">农业在经济发展中有六方面贡献。第一，食品贡献，为非农人口提供粮食，是最基本的作用。第二，原料贡献，为食品加工、纺织等工业提供原材料。第三，市场贡献，农民购买化肥、农机等用品和消费品，为工业提供农村市场。第四，要素贡献，农村资本和劳动力向城市工业转移。第五，外汇贡献，以农产品为主的初级产品出口提供紧缺外汇。第六，环境贡献，保护自然遗产、保持空间平衡与环境，维护生态、保持水土、净化空气，使粮食生产稳定。总之农业是基础而非工业辅助部门，犹如双刃剑，兴则促、衰则制，必须处理好工业化与农业协调发展。</div></div></details>
+<details><summary>5. 传统农业的特征及落后的原因</summary><div class="sbody"><div class="line">传统农业是以沿用祖辈技术和家庭经验经营为特征的农业。第一，特征是技术落后，靠长期经验代代相传；贫穷但有效率，要素配置合理，边际成本等于边际收益；对价格反应灵敏，但因剩余少、要素有限难以改变产量；土地经营规模狭小。第二，落后原因是陷于低水平均衡：要素和技术长期不变，仍用旧工具、种子和设施；偏好与动机长期不变，保留传统习惯；因配置效率已高，增加传统要素投入收益不高于成本，投资收益率很低。第三，改造方向是引进良种、化肥等新技术要素，对农民进行人力资本投资，依靠市场力量诱导技术变革。</div></div></details>
+<details><summary>6. 如何全面衡量工业化程度</summary><div class="sbody"><div class="line">工业化既是历史性也是世界性概念，不应规定绝对标准，仅凭工业比重或霍夫曼比例不够。全面衡量需综合六个方面：第一，工业总产值占国民生产总值的比重上升、农业比重下降；第二，农业劳动力占社会劳动力比重下降、工业比重上升；第三，工业物质技术装备水平提高，实现机械化、电气化和自动化；第四，农业工业化水平提高，农业机械化并广泛应用电力，效率成倍提高；第五，第三产业占国内生产总值的比重日益提高；第六，国民福利普遍提高，这是前几项的综合反映和高速增长的结果。六项只是主要标志，各国应制定适合本国特点的标准。</div></div></details>
+<details><summary>7. 城市化概念及其具体表现</summary><div class="sbody"><div class="line">城市化是伴随工业化和经济发展出现的世界性社会经济现象，指乡村分散人口、劳动力和非农活动空间聚集并转化为城市经济要素，城市成长为经济发展主要动力的过程。第一，表现为农业人口转为非农人口，农村演化为城市，城镇数目增加，城市人口膨胀、用地扩大，基础设施和公共服务提高，居民生活与居住水平质变，城市文化成为主体并向农村扩散。第二，城市化既是物质文明进步也是精神文明动力，企业地理集中获取规模经济是主因。第三，它与工业化相互促进：工业化提供物质技术和社会条件，城市化提供劳动力、服务、市场和交通，二者互为前提。</div></div></details>
+<details><summary>8. 发展中国家城市化存在的问题</summary><div class="sbody"><div class="line">城市病是城市化发展到一定阶段的产物，也是水平不高的表现，根源在经济。第一，表现为过度城市化，即城市化水平超工业化，拉美最典型；首位度畸高，最大与第二大城市人口比大于2即失衡，形成单一支配城市；失业与贫困化，失业率达30%、为农村两倍，贫民窟影响稳定；环境污染，交通与工业污染增加成本；社会问题，分配不公、就业教育不足及移民宗教种族混杂导致犯罪和冲突上升。第二，对策是控制规模，以承载力定适度规模，严控特大城市、发展小城镇；实施城市分散化；改变偏重城市倾向，扶持农业农村经济、提高农民收入，为根本措施。</div></div></details>
+<details><summary>9. 中国特色新型工业化道路的内涵及特征</summary><div class="sbody"><div class="line">中国特色新型工业化道路即信息化带动工业化、工业化促进信息化，走科技含量高、经济效益好、资源消耗低、环境污染少、人力资源优势充分发挥的路子。第一，以科学发展观为指导，集约增长、可持续发展，建设两型社会。第二，两化融合，用信息技术改造传统产业，发挥后发优势实现跨越发展。第三，提高自主创新能力，作为战略基点和中心环节，促中国制造变中国创造。第四，工业结构转型升级，发展先进装备制造和战略性新兴产业。第五，优化三次产业结构，巩固农业基础，发展先进制造、高技术产业和服务业，发展循环经济，互利共赢开放。</div></div></details>
+<details><summary>10. 实现制造强国的战略目标和主要任务</summary><div class="sbody"><div class="line">《中国制造2025》确立创新驱动、质量为先、绿色发展、结构优化、人才为本方针。第一，&quot;三步走&quot;：2025年入制造强国行列，2035年达世界强国中等水平，新中国成立一百年时进入世界前列。第二，九项任务：提高创新能力、两化融合、强化工业基础、质量品牌、绿色制造、十大重点领域突破、结构调整、服务型制造与生产性服务业、国际化水平。第三，五项工程：制造业创新中心、智能制造、工业强基、绿色制造、高端装备创新。第四，八方面保障：体制改革、公平竞争、金融财税、人才培养、中小微企业政策、对外开放、组织实施。</div></div></details>
+<details><summary>11. 低碳经济的概念、实质与核心</summary><div class="sbody"><div class="line">第一，概念上，即在可持续发展理念指导下，以技术创新、制度创新、产业转型、新能源开发为手段，以低能耗、低排放、低污染为基础，实现经济社会发展与生态保护双赢；中国低碳即节能。第二，实质是对经济社会运行的一场能源经济革命，构建温室气体排放最低的新能源模式，在于提高能效、创建清洁能源结构。第三，核心是根本转变技术创新、制度创新和生存发展观，涉及生产、生活、价值观和国家权益改革，理想形态为阳光、风能、氢能、生物质能经济。第四，它是应对气候变化的必由之路，本质即可持续发展经济，是最可行、可量化的最佳形态。</div></div></details>
+<details><summary>12. 低碳经济与循环经济、绿色经济之间的关系</summary><div class="sbody"><div class="line">第一，含义：循环经济是生态经济，遵循减量化、再利用、再循环的3R原则，特征为低开采、高利用、低排放；绿色经济要求从高耗高污高损的非持续发展转向能耗最少、污染最轻、生态损害最小的可持续发展；低碳经济以低能耗低排放低污染为基础，实质是提高能效和创建清洁能源结构。第二，三者核心一致，都要求高利用、低排放，低碳本质即可持续发展经济。第三，区别与互动：低碳是发展循环经济的首选途径，要求碳排放最小化与无碳化，是绿色经济的理想模式；循环重3R、绿色重全面转变、低碳重能源革命，统一于可持续发展。</div></div></details>
+<div class="srctitle" style="margin-top:18px;font-size:15px;color:var(--mks)">农村社会学</div>
+<details><summary>1. 农民的经济理性</summary><div class="sbody"><div class="line">农民的经济理性是指农民作为经济人在特定资源和技术约束下从事农业生产，追求利润最大化并调节生产以实现要素配置最优化。第一，舒尔茨在《改造传统农业》中反对从文化差别、社会心理、社会结构分析农户，坚持从经济本身出发，提出&quot;贫穷而有效率&quot;命题，认为传统农业内部资源配置总是有效率的，表面不理性恰是面对外部限制时的理性。第二，波普金在《理性的小农》中提出农民是个人或家庭福利的最大化者，以期望效用最大化和公共选择理论解释农民行为。第三，形式主义传统认为小农作为经济人毫不逊色于企业家，只要有利益刺激就会创新以改造传统农业。</div></div></details>
+<details><summary>2. 农民的生存理性</summary><div class="sbody"><div class="line">农民的生存理性是指生产与资源配置不受利润和最大效益原则支配，而受伦理、道德与习俗等传统力量制约，主要表现于前资本主义农民秩序中。第一，博兰尼提出&quot;嵌入&quot;观点，认为市场出现前经济关系嵌入社会关系，须作为社会制度过程研究，不以市场和利润动机为转移。第二，斯科特提出&quot;安全第一&quot;的生存伦理，认为农民追求的不是收入最大化而是较低风险与较高生存保障，体现道德、平等、公正观。第三，利普顿指出贫困边缘小农遵循生存法则，表面不合理实为灾难避免的理性。第四，二者区别在于经济理性求利润最大化，生存理性求生存安全、回避风险，受伦理道德习俗约束。</div></div></details>
+<details><summary>3. 乡村建设运动的贡献</summary><div class="sbody"><div class="line">乡村建设运动的贡献主要有五方面。第一，留下文化精神财富，它是半封建半殖民地中国人摆脱困境的探索，虽失败但留下启示。第二，具有理性行动的积极意义，它有自己的理论方法方案，虽未抓住问题根本，但重视农村基础地位、寻求解决途径的观点有积极意义。第三，做了有益于农民的工作，虽不能从根本上改变落后面貌，但实验区活动为农民办了许多实事。第四，推动知识分子送知识下乡，成百上千知识分子到民间、到农村，把科技知识带给农民。第五，推动农村社会学本土化，从理论到实践进行尝试，社会调查积累资料、为认识中国社会提供价值，卫生教育实验也为农村卫生工作留下经验教训。</div></div></details>
+<details><summary>4. 新中国成立以来中国农村人地关系的发展阶段</summary><div class="sbody"><div class="line">新中国成立以来农村人地关系经历三个阶段。第一，1949至1963年，土改建立农民土地所有制，实现耕者有其田，后经互助组、初级社、高级社到人民公社，1963年实行三级所有、队为基础，此期人口与耕地俱增，人地矛盾尚处潜伏。第二，1963至1978年，土地由农民私有、集体经营变为集体所有、统一经营，高级社和人民公社把私有制改造为集体所有制，此期出生率仍高、耕地大幅减少，人地矛盾日益显现。第三，1978年至今，实行集体所有、家庭联产承包经营，所有权与经营权分离，扩大农民自主权，此期出生率与自然增长率波动、耕地持续递减、青壮年劳动力进城，人多地少矛盾日趋突出。</div></div></details>
+<details><summary>5. 农村最低生活保障制度的含义及其实施原则</summary><div class="sbody"><div class="line">农村最低生活保障制度是对人均收入低于当地低保线的农村居民，由国家和乡村集体给予差额补助的社会救助制度，是社会保障体系中最基础、最后一道安全网。实施应经常化、规范化、制度化，遵循以下原则：第一，政府保障原则，低保金主要由县、乡财政负担。第二，基本保障原则，保障水平就低不就高，只保贫困者最低生存需要。第三，普遍化原则，凡收入低于低保线、符合条件者一视同仁予以救助。第四，整体性原则，以法律法规形式把低保制度同其他社保及资金筹集管理固定下来，形成完整体系。还应遵循与经济社会水平相适应、与其他社保相衔接、保障基本生活、鼓励劳动自救、公开公平公正及时等原则。</div></div></details>
+<details><summary>6. 农村社会流动的原因及机制</summary><div class="sbody"><div class="line">农村社会流动的原因和机制：第一，影响因素分三个层面：宏观受社会结构和户籍制度制约，中观依赖单位和家庭，微观取决于个人努力；前两者为先赋，后者为自致，自致性是地位提升的基础动因。第二，有四种类型：政策安排导致的流动，政策与先赋自致因素交互导致的流动，制度抑制或支持某因素导致的流动，制度漏洞被利用导致的流动。第三，四方面原因是经济体制改革释放劳动力、乡镇企业和产业转移提供就业，户籍放宽推动城乡市场一体化，城镇生活示范先导，以及血亲同乡等社会资本的开发利用。第四，两种机制是个人选择与制度筛选，个人选择有经商入学参军婚姻，筛选有教育、人事、市场、政策四种。</div></div></details>
+<details><summary>7. 村民自治中存在的乱象</summary><div class="sbody"><div class="line">村民自治的乱象有五方面。第一，选举环节违法多，压制阻挠选举权、提名被干部包办、贿选、涂改选票、期待上级指定，并违反直接提名、差额、秘密写票和公开唱票计票监票程序。第二，决策环节流于形式，村委会包揽而侵犯村民知情、决策、监督权，代表会形同虚设、少议村务、代表多由村干部兼任，乡镇干涉过多。第三，管理执行薄弱，村规民约空洞、脱离群众、过时未修订甚至抵触法律，多为应付检查的政绩工程。第四，监督缺位，存在规范、效果、民主、自主四缺位，半公开假公开、制度由上级强加，村财务账目乱、有小金库、收支无预算。第五，村委会自身失范，违法处理纠纷、私了刑事案件、擅自终止承包合同、侵犯农民人身财产权。</div></div></details>
+<details><summary>8. 完善村民自治的措施</summary><div class="sbody"><div class="line">完善村民自治有五方面措施。第一，完善选举，由村民直选公道、威信高者进班子，规范提名，坚持差额、直接、秘密投票，设选举委员会，制止家族舞弊。第二，完善议事决策，村提留使用、误工补贴、土地承包等大事由村民会议或代表会议决定，明确代表产生办法和程序。第三，加强村务财务公开，重点公开土地、宅基地和干部报酬，设理财小组审核开支、公开收支，强化审计。第四，制定自治章程和村规民约，由村民依法共定，纳入权利义务、经济社会管理、村风民俗、婚姻家庭、计划生育，成为村里的小宪法。第五，加强村委会组织建设，关键是提高人员素质，增强民主法制、廉政和应急能力，通过党校教育与农技培训打造过硬班子。</div></div></details>
+<details><summary>9. 农村社会流动的根本原因和趋势</summary><div class="sbody"><div class="line">农村社会流动的根本动因是生产力和生产方式的改变，推拉理论是最普遍的解释，产业转移、二元市场和市场经济是深层原因。第一，主要为代内流动、由农村流向城镇，属向上流动。第二，有三个特点：由自发向制度化过渡，就业不稳且多在城镇三产，不受地域户籍限制。第三，问题是职业流动未带来身份变动，农民非农化却未城镇化，多从事非正规就业、游离于正式市场外，可能导致长距流动减少、代际传承提高、两极分化乃至拉美化。第四，民工荒预示转型：流向由沿海转向全国、新生代为主体、职业向其他领域扩展、诉求由经济转向权益、参照系转向城镇同龄人；趋势是由农民工转为产业工人和市民，应推进户籍改革。</div></div></details>
+<details><summary>10. 解决农民工市民化的对策</summary><div class="sbody"><div class="line">市民化狭义指农民工获得城镇居民身份和权利，广义指农民在身份、地位、价值观、社会权利及生活方式上全面转化，完整市民化即广义，指标包括素质、观念、权利和生活质量。第一，改革户籍制度，重设进城落户条件，让愿留且站稳者定居。第二，改革就业制度，创造转化为稳定产业工人和市民的环境，在住房、入学、社保上配套。第三，改革社保制度，把农民工纳入城镇社保，解除后顾之忧。第四，做好子女教育，保障随迁子女平等入学。第五，完善法律法规，维护权益，加强培训，提高组织化程度。新生代农民工意愿最强、最近，应促其社会与政治身份双重转型；融入城镇需经职业、定居、教育分阶段实现，家庭融入可能要几代人。</div></div></details>
+<div class="srctitle" style="margin-top:18px;font-size:15px;color:var(--mks)">农业经济学</div>
+<details><summary>1. 影响农产品供给变动的主要因素</summary><div class="sbody"><div class="line">农产品供给指一定价格下愿售能售的农产品量。影响因素有：第一，相关农产品价格，竞争性农产品价格变动引起反向供给，连带农产品引起同向供给；第二，生产要素价格，涨价使成本增、利润降、供给减，降价则反是；第三，农业资源与技术，资源决定生产可能性，技术进步可增加供给；第四，生产者数量，一般与供给同向变动，过剩时应减少劳动力、提高生产率；第五，商品化程度，商品率越高供给越多；第六，价格预期，预期涨价则囤积待售、减少本期供给，跌价则反是；第七，鼓励粮食生产及退耕还林还草、禁牧休牧、草畜平衡等政策也影响供给。</div></div></details>
+<details><summary>2. 农产品零售市场的特点</summary><div class="sbody"><div class="line">农产品零售市场处于流通最终环节，由零售商直接向消费者销售，主要有农贸市场和超市。第一，直接面对消费者，商品到达消费者手中即为流通终点；第二，数量多且分散，遍布居民区；第三，商品种类多、交易频繁，每次成交量少；第四，农贸市场以零售商贩为主，经营鲜活农产品，也有农户自产自销；第五，超市进货渠道稳定，由供货商或配送中心供货，质量较有保证。零售商承担进货销售、协调供求、存储、加工、拆零、分包、传递信息和服务等职能，以方便消费者购买为宗旨，是联系生产者、批发商与消费者的桥梁。</div></div></details>
+<details><summary>3. 土地集约经营的概念、实质与类型</summary><div class="sbody"><div class="line">土地集约经营指一定面积土地上多投生产资料和活劳动，应用先进技术精耕细作，靠提高土地生产率增产增收的方式。实质是要素组合的选择，集约度以边际收益等于边际成本实现利润最大化。类型有：第一，活劳动集约型，多投活劳动增产，成本低、效益高，适合劳动力多的国家，如精耕细作、提高复种指数、兴修水利、改良土壤，但增产有限；第二，技术集约型，用先进技术增产，含育种、生物工程等基础技术，选种育苗、施肥灌溉、防治等应用及管理技术，须先进适用；第三，资金集约型，各类集约最终都表现为资金集约，投入更多或更优质要素增产。</div></div></details>
+<details><summary>4. 提高农业劳动生产率的途径及意义</summary><div class="sbody"><div class="line">农业劳动生产率指单位劳动时间的农产品产量，或单位产品耗费的劳动时间。意义：第一，是发展农业根本途径，不增甚至减少劳动力也能增产；第二，是增积累、提高农民生活水平的决定条件，能降成本、增利润；第三，是衡量农业现代化的根本标志，反映科技与劳动者素质；第四，是加快国民经济的保证，可提供剩余农产品、解放劳动力。途径：一是用正确政策调动农民积极性；二是改进技术装备，因地制宜实现机械化、节约活劳动；三是合理利用改善自然条件；四是提高劳动者科技水平与熟练程度；五是提高组织化程度，推行公司加农户、合作社加农户。</div></div></details>
+<details><summary>5. 农业技术进步的特点</summary><div class="sbody"><div class="line">农业技术进步指用效率更高的先进技术不断代替落后技术。其特点：第一，渐进性，大量进步是技术原理基本不变下的无数改进，微小变化积累作用更大，既重重大技术更重渐进进步；第二，系统性，须与经济社会生态协调、多技术配套，各项技术相互依存形成有机整体；第三，外生性，动力压力主要来自外部工业、城镇崛起和科技支援；第四，复杂性，只能在一定系统内转化，须有效组合、发挥综合效应，坚持生产可行、先进实用、经济合理，因地制宜；第五，周期性，指技术体系更替和科技转化为生产力的过程，当代周期显著缩短。</div></div></details>
+<details><summary>6. 农业资金运动的规律与特点</summary><div class="sbody"><div class="line">农业资金指投入农业的货币资金、实物资本和无形资产。运动规律：随再生产周而复始循环，贮备阶段表现为生产资料和存款；生产阶段转为固定与流动资本并形成在产品、产成品；流通阶段产品出售变为货币，部分转为生产资料和生活资料，形成下期储备，加速周转可提高效益。特点是：第一，周转期长、速度慢，受动植物生长规律限制；第二，季节性强，投放与回收时间不一致；第三，效益不稳定，受市场与年成影响；第四，不完全通过流通，农产品兼具最终产品与生产资料双重用途；第五，低收益性和效益外部性，比较效益低、社会生态正外部性明显。</div></div></details>
+<details><summary>7. 中国农业剩余劳动力形成的原因</summary><div class="sbody"><div class="line">农业剩余劳动力指一定生产力水平下供给大于农业合理需要的那部分劳动力，其边际产量为零或负数，分离出来也不减少农业产出。形成原因：第一，人口政策失误，历史上多次生育高峰使劳动力增长过快、规模过大；第二，农业劳动生产率提高，家庭承包责任制调动积极性、机械化节省劳动，实际需要量减少；第三，耕地减少，二三产业、城市化和道路建设占地使劳均耕地下降，土地吸纳力减弱；第四，农村二三产业不发达，吸纳劳动力有限；第五，城乡分割的二元结构阻碍转移，户籍制度和二元社保使农民转为市民困难。</div></div></details>
+<details><summary>8. 中国农业剩余劳动力转移的特点及加快措施</summary><div class="sbody"><div class="line">中国农业剩余劳动力转移的特点是：第一，区域差异明显，东部沿海是转移热点、中西部是主要输出地；第二，转移产业以制造业、建筑业等劳动密集型产业及服务业为主；第三，多种形式中以就地转移为主，有技能者多就近转向当地非农产业，缺乏技能者多赴沿海城市务工。加快转移的措施：一是继续扶持引导乡镇企业发展，在财政、税收、信贷等方面给予优惠，提高就业容量；二是支持向城市转移，推动乡镇企业向中小城镇和工业园区集聚，带动第三产业、扩大就业空间；三是加强职业技术培训，由政府补贴职业教育，提高农民工技能。</div></div></details>
+<details><summary>9. 农业科技发展对农业发展的重要作用</summary><div class="sbody"><div class="line">农业科技发展对农业发展的作用：第一，提供先进农业技术装备，如农具、农机、运输工具和生产设施，提高劳动生产率，实现规模经济、降低成本；第二，提高土地生产率和农产品质量，提供化肥、农药、地膜等优质生产资料，培育动植物新品种，推广耕作、栽培、灌溉、施肥、防治及储运加工技术；第三，充分合理利用资源，扩大利用范围、提高效率，因地制宜优化配置；第四，改善宏观经济管理与微观经营管理，国家调控弥补市场失灵，农户和企业提高管理水平；第五，改变农民生产生活方式，降低劳动强度、增加收入、转变观念，促进农村全面发展。</div></div></details>
+<details><summary>10. 中国未来农业技术进步的道路选择和发展方向</summary><div class="sbody"><div class="line">我国人多地少，分两阶段：先以生物、化学等资源节约型技术为主、劳动节约型为辅，提高资源生产率；后转向两类技术全面发展、有机结合，提高土地和劳动生产率，因地制宜、不搞一刀切。发展方向：一是加强基础研究，主攻基因调控、分子育种、抗逆机理、资源高效利用，增强原始创新能力；二是加快生物、信息、新材料、精准农业等前沿技术研究，开发自主知识产权新品种、新装备；三是突破良种培育、节水灌溉、农机装备、疫病防控等共性关键技术，提升集成创新能力；四是强化生物种业、生物质能源、食品制造等核心技术研发，提升产业带动能力。</div></div></details>
+<div class="srctitle" style="margin-top:18px;font-size:15px;color:var(--mks)">农业经济管理</div>
+<details><summary>1. 农政的主要内容</summary><div class="sbody"><div class="line">农政的首要内容是设置农业管理官员和机构，古代很早就形成了农官制度。第一，兴修水利，通过灌溉保证作物按时耕作和正常收获，历代不惜投入人力物力，宋代起改为宏观控制，按受益田亩论功行赏。第二，组织推广农业技术，从尧举弃为农师教民耕种，到战国推广铁制农具和牛耕，官设农师推动了农业技术进步。第三，注重时政，征调民力和发动战争应尽量安排在农闲季节，动植物生长繁殖期禁止采伐捕猎以保护生态，并指导农民按季节及时生产。第四，粮价管理，李悝提出平籴平粜说，丰年低价收购余粟、荒年平价出售积粟以稳定粮价，桑弘羊创平准法、耿寿昌设常平仓，做到谷贱增价而籴、谷贵减价而粜。</div></div></details>
+<details><summary>2. 农业合作社的含义、基本原则、经济行为特征</summary><div class="sbody"><div class="line">农业合作社是家庭承包经营基础上农产品生产经营者、服务提供者自愿联合、民主管理的互助性经济组织。第一，含义：以家庭经营为主的小生产者，在自愿互助、平等互利基础上联合从事特定经济活动，提高组织化程度。第二，基本原则四项：一是入社自由，凡能获益并履行义务者均可入社，不得有人为限制与歧视；二是民主管理，管理人员由社员选举产生，基层一人一票、平等决策；三是公平，收益分配公平合理；四是互利，我为人人、人人为我。第三，经济行为特征三点：一是家庭经营基础上的协作经营，带社区性和综合性；二是启动较难，商品化率低、合作意识弱；三是需政府在教育、培训和信息方面扶持。</div></div></details>
+<details><summary>3. 农业产业化经营的特征、成因</summary><div class="sbody"><div class="line">农业产业化经营是以市场为导向、农户为基础、龙头为依托、经济效益为中心，通过种养加、产供销一体化，把产前产中产后连成完整产业系统的经营方式。第一，特征六点：生产专业化，围绕主导产品专业化生产；企业规模化，要素匹配、采用先进技术降成本；布局区域化，按比较优势建专业化小区和商品基地；经营一体化，形成市场牵龙头、龙头带基地、基地连农户，使外部经济内部化；管理企业化，实行契约、分红和核算；服务社会化，提供全程服务。第二，成因五点：适应消费需求变化；缓解生产季节性与消费常年性的矛盾，这是内在原因；降低经营风险；降低市场交易费用；解决质量信息不对称。</div></div></details>
+<details><summary>4. 农产品供给的特殊性</summary><div class="sbody"><div class="line">农产品供给是生产经营者在一定价格下愿意并可能出售的农产品数量，须同时具备出售愿望和供应能力，且市场供给量不等于生产量。第一，供给总量有限，土地是不可替代的稀缺资源，一定地域和技术条件下供给总量有限，提价只能在有限范围内促进增产。第二，生产周期比一般商品长，农产品生产是经济再生产与自然再生产交织的过程，短期即使价格再高也无法刺激供给。第三，受自然环境影响较大，温度、光照、降水等直接影响动植物生长，带来不稳定性和不可控性。第四，政府调控程度较大，因涉及国计民生、供给不稳定会影响社会稳定，故供给还受政治和社会因素影响。</div></div></details>
+<details><summary>5. 农产品市场供给的特殊规律性</summary><div class="sbody"><div class="line">农产品市场供求既受一般供求规律支配，又有自身特殊性。第一，供给总量受土地资源制约，土地有限稀缺，一定地域和技术条件下提价只能在一定范围内增加供给量。第二，对市场价格反应具有滞后性，农产品须完成一个自然周期才能供应，市场价格的调节存在时滞。第三，供给稳定性和可控性较差，自然条件的较大变化既带来机遇也带来风险，直接影响供给量。第四，受农业投入品价格和科技进步影响，要素价格降低、科技进步使供给曲线右移，反之左移；需求方面还存在吉芬商品等不符合一般规律的情况，多数农产品需求缺乏弹性。</div></div></details>
+<details><summary>6. 农产品需求不同于一般商品的需求特征</summary><div class="sbody"><div class="line">农产品需求是在特定时期内、一定价格水平上消费者愿意并且能够购买的农产品数量，是购买愿望与购买能力的统一。第一，是一般需求规律的特例，多数农产品价升量减，但吉芬商品价格上升需求量反而上升，如爱尔兰土豆因穷人收入减少被迫增加廉价土豆消费。第二，具有派生性，消费者对最终农产品的需求会引起对中间农产品的需求。第三，多属必需品，需求价格弹性小于1，需求量小幅波动即引起价格较大变动。第四，弹性存在差异，同种农产品弹性大于大类农产品，短期大于常年，特殊节日小于常年。第五，需求具有多样性，季节性、地域性强，且与品质密切相关。</div></div></details>
+<details><summary>7. 农产品价格形成的主要依据</summary><div class="sbody"><div class="line">合理的农产品价格应是供求平衡时的均衡价格，其形成有市场价格和政府干预的政策价格两种方式。第一，市场价格由市场供求关系决定，供大于求价格下降、供不应求价格上升，供求相等时形成均衡价格；批发市场同场竞争、按质论价，形成真实反映价值的价格，期货市场还具有价格发现功能。第二，政策价格（国家定价）的主要依据有四项：一是成本标准，价格至少应弥补生产成本；二是供求标准，以均衡价格为基础主动形成长期均衡价格；三是收入标准，使生产者收入与其他产业就业者大致相等；四是消费者承受能力和国家财政负担能力标准，提价须考虑购买者和纳税人的承受力。</div></div></details>
+<details><summary>8. 农产品物流系统的功能要素</summary><div class="sbody"><div class="line">农产品物流系统的功能要素是其具有的基本能力，由七项环节构成。第一，包装，包括采收包装及换装、分装和再包装，兼顾保护与回收。第二，运输，包括车船飞机及管道运输，要求选择技术经济效果最好的方式，做到安全、迅速、准时、价廉。第三，装卸，衔接输送、保管和包装，力求减少次数、节能降损。第四，保管，包括堆存、保养和维护，正确确定库存数量、降低损耗、加速周转。第五，配送，是物流最终阶段，集经营、服务、库存、分拣和装卸搬运于一身。第六，流通加工，弥补生产加工程度不足，更好衔接产需。第七，物流情报，包括计划、预测、动态和市场情报，要求可靠及时。运输和保管分别创造场所效用和时间效用。</div></div></details>
+<details><summary>9. 农产品物流系统的目标5S7R</summary><div class="sbody"><div class="line">农产品物流系统的总目标是获得宏观和微观效益，包括5S和7R目标。第一，5S目标：一是服务目标（service），物流是联系生产与消费的桥梁纽带，须以用户为中心；二是快速及时目标（speed），及时性是服务性的延伸，要求直达物流和联合一贯运输；三是节约目标（space saving），物流是第三个利润源泉，靠节约投入和集约化降低成本；四是规模化目标（scale optimization），以规模化追求规模效益；五是库存调节目标（stock control），确定最优库存方式、数量、结构和分布。第二，7R目标：把适当数量（right quantity）的适当产品（right product），在适当时间（right time）、适当地点（right place），以适当条件（right condition）、适当质量（right quality）和适当成本（right cost）提供给客户。</div></div></details>
+<details><summary>10. 农业产业结构的概念</summary><div class="sbody"><div class="line">农业产业结构又称农业生产结构，指一个国家、地区或农业企业农业各部门之间及各部门内部的组成和比例关系，是农业资源配置的基本问题。第一，具有量与质的规定性，既反映各部门数量比例及变化趋势，又反映其主从地位和依存关系。第二，具有层级结构，广义农业的农林牧渔四业构成一级结构，按产品性质和生产特点可分为二级、三级直至四五级结构。第三，量的反映通过农业总产值或增加值结构、商品产值结构、土地利用、劳动力利用和资金利用结构等体现。第四，形成条件中生产力水平是主要条件，需求是前提条件，地理环境是基础条件，劳动力是内在条件。</div></div></details>
+<details><summary>11. 农业的不稳定性</summary><div class="sbody"><div class="line">农业的不稳定性是导致市场在农业中失灵的主要原因之一，要求政府建立农业保障和调控机制。第一，受自然条件影响、调整难度大，自然再生产与经济再生产交织，自然条件变化无常，生产周期长不易调整。第二，开放条件下更易受市场冲击，加入WTO后贸易自由化使国内农业受国际市场冲击，经济景气时劳动力涌向非农产业，比较利益驱使下可能出现耕地荒废。第三，供需均衡难以实现，短期供给弹性小而需求刚性、价格反应敏感，产生蛛网效应，生产周期长和农民反应滞后放大了短缺和过剩。第四，生产者很难在波动中受益，农产品易腐难贮、收获后必须立即出售，价低也要出清，稀少时又无库存供应。</div></div></details>
+<details><summary>12. 农业宏观调控的作用</summary><div class="sbody"><div class="line">农业宏观调控是政府运用经济、法律和必要行政手段，从宏观层次调节农业资源配置，保证农业持续稳定协调发展。第一，有利于保持农产品供求大体平衡，保证粮食有效供给是高增长、低通胀的基础，可通过建设高标准农田和健全重要农产品储备体系实现。第二，有利于增加农民收入、提高农村消费能力，农民收入影响国民经济运行，是开拓农村市场、扩大内需的途径。第三，有利于优化农业产业结构进而优化农村产业结构，为剩余劳动力转移和发展二三产业创造条件。第四，有利于加强基础设施、改善生产环境、促进可持续发展，如退耕还林还牧还湖、防护林工程和大江大河大湖治理，营造良好生态。</div></div></details>
+<details><summary>13. 外生化比较优势的来源、内生化比较优势的来源</summary><div class="sbody"><div class="line">比较优势来源分外生和内生两类，外生由给定因素决定，内生是体系内部起作用的因素。第一，外生来源有三：一是自然资源，包括国土面积、气候、水和矿藏等，先天获得、不随经济发展改变；二是劳动力，供给由人口出生率决定，主要是数量众多、可替代性强、工资低的非熟练劳动力；三是外生制度禀赋，制度分内在制度和外在制度，外在制度对生产和贸易作用直接强大。第二，内生来源有四：一是资本，由本国储蓄和外资流入构成，积累由收入和储蓄率决定；二是人力资本，经教育培训形成的高素质劳动力；三是技术，技术进步是持续增长的决定因素；四是需求，由消费偏好和收入水平内生决定。</div></div></details>
+<details><summary>14. 提高农产品国际竞争优势的对策</summary><div class="sbody"><div class="line">农产品国际竞争力是农产品参与国际市场竞争中表现出的市场占有和持续获利能力，包括价格、质量和信誉竞争力。第一，加大资金投入和政策支持，利用WTO绿箱、蓝箱政策，加大科研培训投入和信贷保险补贴，建立粮食安全储备体系。第二，加快农业结构调整，做好优势农产品区域规划，引导农民发展畜牧、林果蔬菜和水产品等劳动密集型产品，提供名优特新产品。第三，应对绿色贸易壁垒，实施绿色品牌战略，采用新技术生产绿色名牌农产品，建立与国际接轨的质量安全检测体系。第四，提高农业科技水平，引导出口由数量型向质量型转变，完善教育科研推广体系，推进产业化并建立大型骨干企业。</div></div></details>
+<details><summary>15. 农业可持续发展的战略路径</summary><div class="sbody"><div class="line">农业可持续发展包含农业资源可持续利用、农业经济效益提高和农业生态效益改善三方面含义，要求从粗放型转向集约型，现代集约持续农业是必由之路。第一，依靠科技进步，继承发展传统技术精华并与现代高新技术结合，促进常规与高新技术组合，瞄准世界科技前沿突破关键核心技术。第二，提高农业劳动者素质，加强农民教育培训，打造有文化、懂技术、会经营的新农民队伍，鼓励高素质人才回流务农。第三，合理利用自然资源、保护生态环境，开发节约并重，加强耕地、林业、淡水和特有种质资源保护，把农业发展置于资源良性循环之中。第四，模式上选生态农业、高技术农业和集约型可持续农业。</div></div></details>
+<details><summary>16. 土地资源管理的任务、原则、内容</summary><div class="sbody"><div class="line">土地管理是国家综合运用行政、经济、法律、技术方法，调整土地关系、监督土地利用的综合性活动。第一，基本任务是维护社会主义土地公有制和土地所有者、使用者合法权益，保护开发合理利用土地、切实保护耕地，促进可持续发展，包括加强耕地保护实现总量动态平衡、调查评价与科学规划、信息系统建设、深化改革和健全法制。第二，基本原则有三：一是正确处理国家、集体、个人关系，在保证国家长远全局利益前提下既保吃饭用地又保建设用地；二是坚持生态、经济、社会三效益统一；三是坚持依法、统一、科学地管理土地。第三，内容包括四大部分：地籍管理、土地权属管理、土地利用管理和土地市场管理。</div></div></details>
+<details><summary>17. 三权分置土地改革制度的内容、意义、基本原则</summary><div class="sbody"><div class="line">三权分置是指科学界定农村土地所有权、承包权、经营权的内涵、权利边界和相互关系，建立规范高效的运行机制，健全产权制度。第一，内容：落实集体所有权是根本，集体享有占有、使用、收益、处分权；严格保护农户承包权是基础，稳定长久不变，流转后承包权仍归农民家庭；放活土地经营权是关键，经营主体依合同享有占有、耕作、收益权，核心是明晰权能。第二，意义：这是继家庭联产承包责任制后农村改革又一重大制度创新，有利于明晰产权、维护权益、发展适度规模经营并提高土地产出率、劳动生产率和资源利用率。第三，基本原则：尊重农民意愿、不搞强迫命令；守住底线和&quot;四不&quot;；坚持循序渐进；坚持因地制宜。</div></div></details>
+<details><summary>18. 加快剩余劳动力转移的特点、新趋势、途径</summary><div class="sbody"><div class="line">剩余劳动力是农业劳动力供给大于农业合理需求的部分，分常年性和季节性剩余。第一，转移特点：规模不断扩大、增速有所放缓；从事第三产业的比重提高、第二产业比重下降；组织性增强，订单式培训和劳务品牌减少了盲目性。第二，新趋势：城镇就业岗位不足，传统岗位减少，失业风险长期存在；劳动技能素质难适应新形势，低学历、技术单一者难在新兴产业就业；转移质量值得关注，户籍制度致待遇不均，候鸟式转移使其成为产业工人中的游击队。第三，途径：把扩大就业作为国家重大战略；加快户籍制度改革，推进市民化和公共服务全覆盖；加大技能培训、办好农村基础教育、增加职教投入；完善社保、提高就业质量。</div></div></details>
+<details><summary>19. 提高农业劳动生产率的意义、途径</summary><div class="sbody"><div class="line">农业劳动生产率一般用每个农业劳动者单位时间内生产的农产品产量或产值表示。第一，重要意义有五：是发展农业生产的根本途径，可增加社会财富；是增加积累、提高农民生活水平的决定条件；是保证农业剩余劳动力持续转移的前提；能更好发挥农业作为国民经济基础的作用；是衡量农业现代化水平的根本标志。第二，主要途径有五：改进物质技术装备，采用机器、化肥、农药以节约活劳动、提高单产；合理利用资源环境，因地制宜布局、开展基建、改善生态；提高劳动力科技水平，加强智力投资；调动农民积极性，落实各项农业政策；稳定家庭承包经营，促进专业化和适度规模经营。</div></div></details>
+<details><summary>20. 现代农业科技发展的重点、农业科技管理的内容、农业科技推广的主要任务与管理措施</summary><div class="sbody"><div class="line">农业科学技术管理是对科研、开发、推广及培训的管理，任务是保障粮食安全、支撑增收。第一，发展重点八项：作物良种、畜牧水产、农产品加工，利用遗传潜力、重视资源环境，高新技术产业化，区域发展、科技能力建设和人才培养。第二，科技管理内容：科研、新产品开发、技术改造更新、科技信息档案、岗位责任制与考核奖惩、科技教育培训。第三，推广任务六项：围绕需求推广、解决增产增收矛盾、由技术服务向与农村教育结合并延伸产前产后转变、改革机制促知识更新、建多元化体系和示范基地。第四，管理措施五项：加强政策法规建设、加大财政支持、加强体系建设、加强科普与人才培训、发展技术市场并规范行为。</div></div></details>
+<details><summary>21. 有机食品、绿色食品与无公害食品的主要区别</summary><div class="sbody"><div class="line">三者都是实行从土地到餐桌全程质控的安全食品，区别如下。第一，标准不同：有机食品各国标准不一，我国由环保总局有机食品发展中心制定；绿色食品由中国绿色食品发展中心制定统一标准，A级参照CAC、AA级依IFOAM原则；无公害标准最宽，允许限量使用人工合成化学物质。第二，标识和认证机构不同：有机食品标识各国不同；绿色食品标识全国统一唯一；无公害食品标识各省不同。第三，级别不同：有机食品无级别、需三年过渡期；绿色食品A级限量使用安全合成物质、AA级禁用并需三年过渡期；无公害不分等级。第四，认证方法不同：有机食品和AA级绿色食品实行检查员实地检查制度，A级绿色食品和无公害食品检查与检测并重。</div></div></details>
+<details><summary>22. 农业生产性服务拓展领域、如何促进农业生产性服务的原则</summary><div class="sbody"><div class="line">农业生产性服务业是协助完成产前产中产后作业的社会化服务，实质是帮农民种好地。第一，拓展七领域：市场信息服务，提供价格、供求、风险信息；农资供应服务，含集中育秧、供种用种和农资配送；绿色生产技术，含深松、秸秆还田、测土施肥、节水灌溉和绿色防控；废弃物资源化利用，含畜禽处理、地膜回收和秸秆收储运；农机作业及维修，覆盖耕种防收；初加工一条龙，含加工、贮藏、保鲜和包装；营销服务，含配送、电商和质量追溯。第二，原则四条：市场为导向，发挥市场配置资源作用；服务农业农民，按补短板、农民欢迎度定重点领域；创新发展，因地制宜实现业态、模式创新；注重服务质量，建标准、强监管，保护小农户利益。</div></div></details>
+</div>
+<button id="topbtn" onclick="window.scrollTo(0,0)">↑</button>
+<script>
+function toggleAll(){
+  var ds=document.querySelectorAll('details');
+  var hasClose=Array.prototype.some.call(ds,function(d){return !d.open});
+  ds.forEach(function(d){d.open=hasClose});
+}
+function fsUp(){var b=document.body;var s=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('--fs',Math.min(s+1,24)+'px');localStorage.setItem('pol_fs',Math.min(s+1,24));}
+function fsDown(){var b=document.body;var s=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('--fs',Math.max(s-1,14)+'px');localStorage.setItem('pol_fs',Math.max(s-1,14));}
+function toggleNight(){document.body.classList.toggle('night');localStorage.setItem('pol_night',document.body.classList.contains('night')?'1':'0');}
+function doSearch(){
+  var q=document.getElementById('s0').value.trim();
+  document.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});
+  if(!q)return;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[],n;
+  while(n=walker.nextNode()){if(n.nodeValue.indexOf(q)>=0&&n.parentElement.tagName!=='SCRIPT'&&n.parentElement.tagName!=='BUTTON')nodes.push(n)}
+  nodes.forEach(function(node){
+    var sp=document.createElement('span');var parts=node.nodeValue.split(q);
+    parts.forEach(function(p,j){sp.appendChild(document.createTextNode(p));if(j<parts.length-1){var m=document.createElement('mark');m.textContent=q;sp.appendChild(m)}});
+    node.parentNode.replaceChild(sp,node);
+    var d=sp.closest('details');if(d)d.open=true;
+  });
+}
+window.addEventListener('scroll',function(){document.getElementById('topbtn').style.display=window.scrollY>300?'block':'none'});
+(function(){
+  var f=localStorage.getItem('pol_fs');if(f)document.body.style.setProperty('--fs',f+'px');
+  if(localStorage.getItem('pol_night')==='1')document.body.classList.add('night');
+})();
+</script>
+</body>
+</html>
